@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#801330">
+    <meta name="description" content="Consulta los trámites y servicios de la Ventanilla de Atención a Connacionales de Nezahualcóyotl. Conoce las dependencias responsables, requisitos y modalidades de atención.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Vuelves a Neza, estamos contigo | Atención a Connacionales">
+    <meta property="og:description" content="Conoce los trámites y servicios disponibles para connacionales en Nezahualcóyotl.">
+    <title>Vuelves a Neza, estamos contigo | Atención a Connacionales</title>
+    <link rel="icon" type="image/png" href="http://127.0.0.1:8000/assets/connacionales/images/logo-sin-fondo.png">
+    <link rel="stylesheet" href="http://127.0.0.1:8000/assets/connacionales/css/landing.css">
+    <script>window.connacionalesCatalog = JSON.parse('[{\u0022id\u0022:\u0022archivo-panteon\u0022,\u0022homoclave\u0022:\u0022SHA\\\/02\\\/2026\u0022,\u0022nombre\u0022:\u0022Búsqueda de Documentos en el Archivo de Panteón Municipal de Nezahualcóyotl\u0022,\u0022dependencia\u0022:\u0022Secretaría del Ayuntamiento\u0022,\u0022categoria\u0022:\u0022familia\u0022,\u0022descripcion\u0022:\u0022Apoyar a familiares que necesitan buscar documentos en el Archivo de Panteón Municipal.\u0022,\u0022requisitos\u0022:[{\u0022texto\u0022:\u0022Presencia del titular del contrato de inhumación.\u0022},{\u0022texto\u0022:\u0022Identificación oficial vigente del titular del contrato de inhumación.\u0022}],\u0022requisitos_condicionales\u0022:[],\u0022observaciones\u0022:[],\u0022modalidades_atencion\u0022:[],\u0022correo\u0022:null,\u0022telefono\u0022:null,\u0022extension\u0022:null,\u0022enlaces\u0022:[],\u0022activo\u0022:true},{\u0022id\u0022:\u0022licencia-ambiental\u0022,\u0022homoclave\u0022:\u0022DMA\\\/21\\\/2026\u0022,\u0022nombre\u0022:\u0022Licencia Ambiental Municipal\u0022,\u0022dependencia\u0022:\u0022Dirección de Medio Ambiente\u0022,\u0022categoria\u0022:\u0022emprendimiento\u0022,\u0022descripcion\u0022:\u0022Orientar sobre la Licencia Ambiental Municipal cuando corresponda a una unidad económica.\u0022,\u0022requisitos\u0022:[{\u0022texto\u0022:\u0022Formato de solicitud.\u0022},{\u0022texto\u0022:\u0022Acreditación de la personalidad jurídica (física o moral) del propietario o representante legal.\u0022},{\u0022texto\u0022:\u0022Inventario de residuos generados:\u0022,\u0022subitems\u0022:[\u0022Pago de basura (servicio público o privado).\u0022,\u0022Certificado de fumigación que contenga la lista de los químicos empleados, del año en curso.\u0022]},{\u0022texto\u0022:\u0022Constancia municipal de identificación y uso del predio vigente, en su modalidad de cédula de zonificación.\u0022}],\u0022requisitos_condicionales\u0022:[\u0022Estudio de emisiones a la atmósfera y\\\/o de aguas residuales del año en curso, de acuerdo con la tabla de clasificación de la Dirección de Medio Ambiente.\u0022,\u0022Manifiesto de la disposición final de los residuos de manejo especial y\\\/o peligros, apegándose a las normas NTEA-013-SMA-RS-2011, NOM-161-SEMARNAT-2011 y NOM-052-SEMARNAT-2005, así como las demás normas ambientales vigentes y aplicables.\u0022],\u0022observaciones\u0022:[{\u0022titulo\u0022:\u0022Primera vez\u0022,\u0022descripcion\u0022:\u0022En caso de tramitar la licencia ambiental por primera vez, se conceden 90 días naturales para realizar los estudios de aguas residuales y\\\/o emisiones a la atmósfera correspondientes, de acuerdo con la tabla de clasificación de la Dirección de Medio Ambiente, e ingresar los resultados en ventanilla única como parte del inventario de los residuos generados.\u0022},{\u0022titulo\u0022:\u0022Refrendo\u0022,\u0022descripcion\u0022:\u0022En caso de refrendo de la licencia ambiental, será necesario presentar los resultados de los estudios de aguas residuales y\\\/o emisiones a la atmósfera, de acuerdo con la tabla de clasificación de la Dirección de Medio Ambiente, al momento de ingresar el trámite en ventanilla única como parte del inventario de los residuos generados.\u0022}],\u0022modalidades_atencion\u0022:[],\u0022correo\u0022:null,\u0022telefono\u0022:null,\u0022extension\u0022:null,\u0022enlaces\u0022:[],\u0022activo\u0022:true},{\u0022id\u0022:\u0022permiso-publicitario\u0022,\u0022homoclave\u0022:\u0022DMV\\\/14\\\/2026\u0022,\u0022nombre\u0022:\u0022Autorización de permiso publicitario\u0022,\u0022dependencia\u0022:\u0022Dirección de Movilidad\u0022,\u0022categoria\u0022:\u0022emprendimiento\u0022,\u0022descripcion\u0022:\u0022Orientar sobre la autorización de permiso publicitario.\u0022,\u0022requisitos\u0022:[{\u0022texto\u0022:\u0022Formato de solicitud.\u0022},{\u0022texto\u0022:\u0022Acreditación de la personalidad del propietario o representante legal.\u0022},{\u0022texto\u0022:\u0022Memoria descriptiva.\u0022},{\u0022texto\u0022:\u0022Licencia de funcionamiento vigente.\u0022}],\u0022requisitos_condicionales\u0022:[],\u0022observaciones\u0022:[],\u0022modalidades_atencion\u0022:[],\u0022correo\u0022:null,\u0022telefono\u0022:null,\u0022extension\u0022:null,\u0022enlaces\u0022:[],\u0022activo\u0022:true},{\u0022id\u0022:\u0022asesoria-juridica\u0022,\u0022homoclave\u0022:\u0022CJ\\\/01\\\/2026\u0022,\u0022nombre\u0022:\u0022Asesorías jurídicas a la población\u0022,\u0022dependencia\u0022:\u0022Consejería Jurídica\u0022,\u0022categoria\u0022:\u0022juridico\u0022,\u0022descripcion\u0022:\u0022Brindar orientación jurídica a la población, conforme al alcance del servicio.\u0022,\u0022requisitos\u0022:[{\u0022texto\u0022:\u0022No se requiere ninguno.\u0022}],\u0022requisitos_condicionales\u0022:[],\u0022observaciones\u0022:[{\u0022titulo\u0022:\u0022Datos para fines estadísticos\u0022,\u0022descripcion\u0022:\u0022Solamente para fines estadísticos, el ciudadano deberá proporcionar:\u0022,\u0022items\u0022:[\u0022Nombre.\u0022,\u0022Edad.\u0022,\u0022Número telefónico.\u0022,\u0022Domicilio.\u0022,\u0022Firma.\u0022]}],\u0022modalidades_atencion\u0022:[],\u0022correo\u0022:null,\u0022telefono\u0022:null,\u0022extension\u0022:null,\u0022enlaces\u0022:[],\u0022activo\u0022:true},{\u0022id\u0022:\u0022asesoria-derechos-humanos\u0022,\u0022homoclave\u0022:\u0022DMDH\\\/01\\\/2026\u0022,\u0022nombre\u0022:\u0022Asesoría Jurídica en materia de Derechos Humanos\u0022,\u0022dependencia\u0022:\u0022Defensoría de los Derechos Humanos\u0022,\u0022categoria\u0022:\u0022derechos-humanos\u0022,\u0022descripcion\u0022:\u0022Brindar asesoría jurídica en materia de Derechos Humanos.\u0022,\u0022requisitos\u0022:[],\u0022requisitos_condicionales\u0022:[],\u0022observaciones\u0022:[],\u0022modalidades_atencion\u0022:[{\u0022nombre\u0022:\u0022Presencial\u0022,\u0022descripcion\u0022:\u0022Acudir directamente a la oficina de la Defensoría Municipal de Derechos Humanos, solicitando la asesoría, para la cual deberá registrarse proporcionando datos generales.\u0022},{\u0022nombre\u0022:\u0022En línea\u0022,\u0022descripcion\u0022:\u0022Por medio de las páginas oficiales en Facebook de la Defensoría Municipal de Derechos Humanos y por correo electrónico.\u0022},{\u0022nombre\u0022:\u0022Telefónica\u0022,\u0022descripcion\u0022:\u0022La o el ciudadano puede solicitar la asesoría y orientación jurídica vía telefónica.\u0022}],\u0022correo\u0022:\u0022derechoshumanos@nezahualcoyotl.gob.mx\u0022,\u0022telefono\u0022:\u00225557169070\u0022,\u0022extension\u0022:\u00222801\u0022,\u0022enlaces\u0022:[],\u0022activo\u0022:true},{\u0022id\u0022:\u0022quejas-derechos-humanos\u0022,\u0022homoclave\u0022:\u0022DMDH\\\/02\\\/2026\u0022,\u0022nombre\u0022:\u0022Recepción de quejas por presuntas violaciones a los Derechos Humanos\u0022,\u0022dependencia\u0022:\u0022Defensoría de los Derechos Humanos\u0022,\u0022categoria\u0022:\u0022derechos-humanos\u0022,\u0022descripcion\u0022:\u0022Recibir o canalizar quejas por presuntas violaciones a Derechos Humanos.\u0022,\u0022requisitos\u0022:[],\u0022requisitos_condicionales\u0022:[],\u0022observaciones\u0022:[],\u0022modalidades_atencion\u0022:[{\u0022nombre\u0022:\u0022Presencial\u0022,\u0022descripcion\u0022:\u0022La o el ciudadano acude a las oficinas que ocupa la Defensoría Municipal de Derechos Humanos y expone la situación. En caso de que el abogado o abogada, a través de la asesoría jurídica brindada, detecte que existe una presunta violación de derechos humanos, iniciará una queja. Para dar trámite, la o el ciudadano llenará una cédula de queja, escribiendo sus datos y narrando los hechos que dieron pie a la presunta violación de los Derechos Humanos. En su caso, se anexarán evidencias de los hechos.\u0022},{\u0022nombre\u0022:\u0022Digital o en línea\u0022,\u0022descripcion\u0022:\u0022Se enviará el formato digital denominado FORMATO DE QUEJA y se anexarán las evidencias en PDF, JPG o Word. La persona remitirá el formato por el mismo medio donde lo solicitó o, en su caso, de manera presencial.\u0022}],\u0022correo\u0022:null,\u0022telefono\u0022:null,\u0022extension\u0022:null,\u0022enlaces\u0022:[],\u0022activo\u0022:true}]'); window.connacionalesCategories = JSON.parse('{\u0022familia\u0022:{\u0022nombre\u0022:\u0022Mi familia y mis documentos\u0022,\u0022descripcion\u0022:\u0022Encuentra orientación para la búsqueda de documentos relacionados con tus familiares.\u0022,\u0022imagen\u0022:\u0022familia.webp\u0022,\u0022icono\u0022:\u0022familia\u0022},\u0022emprendimiento\u0022:{\u0022nombre\u0022:\u0022Mi proyecto en Neza\u0022,\u0022descripcion\u0022:\u0022Conoce los trámites municipales que pueden corresponder a tu actividad económica.\u0022,\u0022imagen\u0022:\u0022emprendimiento.webp\u0022,\u0022icono\u0022:\u0022comercio\u0022},\u0022juridico\u0022:{\u0022nombre\u0022:\u0022Orientación jurídica\u0022,\u0022descripcion\u0022:\u0022Recibe orientación jurídica conforme al alcance de los servicios municipales.\u0022,\u0022imagen\u0022:\u0022juridico.webp\u0022,\u0022icono\u0022:\u0022justicia\u0022},\u0022derechos-humanos\u0022:{\u0022nombre\u0022:\u0022Mis derechos\u0022,\u0022descripcion\u0022:\u0022Conoce los servicios de asesoría y atención en materia de Derechos Humanos.\u0022,\u0022imagen\u0022:\u0022derechos-humanos.webp\u0022,\u0022icono\u0022:\u0022escudo\u0022}}');</script>
+    <script src="http://127.0.0.1:8000/assets/connacionales/js/vendor/gsap.min.js" defer></script>
+    <script src="http://127.0.0.1:8000/assets/connacionales/js/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="http://127.0.0.1:8000/assets/connacionales/js/landing.js" defer></script>
+    <script src="http://127.0.0.1:8000/assets/connacionales/js/animations.js" defer></script>
+<script id="browser-logger-active">
+(function() {
+    const ENDPOINT = 'http://127.0.0.1:8000/_boost/browser-logs';
+    const logQueue = [];
+    let flushTimeout = null;
+    const captureTypes = ["error","warning","info","log","debug","table"];
+
+    console.log('🔍 Browser logger active (MCP server detected). Posting to: ' + ENDPOINT);
+
+    // Store original console methods
+    const originalConsole = {
+        log: console.log,
+        debug: console.debug,
+        info: console.info,
+        error: console.error,
+        warn: console.warn,
+        table: console.table
+    };
+
+    // Walk own enumerable keys so JSON.stringify cannot auto-invoke a proxy fake toJSON (e.g. Livewire's `$wire`) and fire a real request.
+    function toSafeValue(value, seen) {
+        if (value === null || typeof value !== 'object') {
+            return value;
+        }
+        if (value instanceof Error) {
+            return { name: value.name, message: value.message, stack: value.stack };
+        }
+        // Date has no own enumerable keys, so the walk below would collapse it to {}.
+        if (value instanceof Date) {
+            return value.toISOString();
+        }
+        if (seen.has(value)) {
+            return '[Circular]';
+        }
+        seen.add(value);
+        if (Array.isArray(value)) {
+            return value.map((item) => toSafeValue(item, seen));
+        }
+        const plain = {};
+        for (const key of Object.keys(value)) {
+            if (key === 'toJSON') continue;
+            try {
+                plain[key] = toSafeValue(value[key], seen);
+            } catch (e) {
+                plain[key] = '[Unreadable]';
+            }
+        }
+        return plain;
+    }
+
+    // Helper to safely stringify values
+    function safeStringify(obj) {
+        return JSON.stringify(toSafeValue(obj, new WeakSet()));
+    }
+
+    // Normalize log type for consistency (e.g., 'warn' to 'warning')
+    function normalizeType(type) {
+        return type === 'warn' ? 'warning' : type;
+    }
+
+    // Determine if a log type should be captured based on configured levels
+    function shouldCapture(type) {
+        return captureTypes.includes(normalizeType(type));
+    }
+
+    // Batch and send logs
+    function flushLogs() {
+        if (logQueue.length === 0) return;
+
+        const batch = logQueue.splice(0, logQueue.length);
+
+        fetch(ENDPOINT, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: JSON.stringify({ logs: batch })
+        }).catch(err => {
+            // Silently fail to avoid infinite loops
+            originalConsole.error('Failed to send logs:', err);
+        });
+    }
+
+    // Debounced flush (100ms)
+    function scheduleFlush() {
+        if (flushTimeout) clearTimeout(flushTimeout);
+        flushTimeout = setTimeout(flushLogs, 100);
+    }
+
+    // Intercept console methods
+    ['log', 'debug', 'info', 'error', 'warn', 'table'].forEach(method => {
+        console[method] = function(...args) {
+            // Call original method
+            originalConsole[method].apply(console, args);
+
+            // Capture log data
+            try {
+                if (!shouldCapture(method)) {
+                    return;
+                }
+
+                logQueue.push({
+                    type: method,
+                    timestamp: new Date().toISOString(),
+                    data: args.map(arg => {
+                        try {
+                            return typeof arg === 'object' ? JSON.parse(safeStringify(arg)) : arg;
+                        } catch (e) {
+                            return String(arg);
+                        }
+                    }),
+                    url: window.location.href,
+                    userAgent: navigator.userAgent
+                });
+
+                scheduleFlush();
+            } catch (e) {
+                // Fail silently
+            }
+        };
+    });
+
+    // Global error handlers for uncaught errors
+    const originalOnError = window.onerror;
+    window.onerror = function boostErrorHandler(errorMsg, url, lineNumber, colNumber, error) {
+        try {
+            if (shouldCapture('error')) {
+                logQueue.push({
+                    type: 'uncaught_error',
+                    timestamp: new Date().toISOString(),
+                    data: [{
+                        message: errorMsg,
+                        filename: url,
+                        lineno: lineNumber,
+                        colno: colNumber,
+                        error: error ? {
+                            name: error.name,
+                            message: error.message,
+                            stack: error.stack
+                        } : null
+                    }],
+                    url: window.location.href,
+                    userAgent: navigator.userAgent
+                });
+
+                scheduleFlush();
+            }
+
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Call original handler if it exists
+        if (originalOnError && typeof originalOnError === 'function') {
+            return originalOnError(errorMsg, url, lineNumber, colNumber, error);
+        }
+
+        // Let the error continue to propagate
+        return false;
+    }
+    window.addEventListener('error', (event) => {
+        try {
+            if (!shouldCapture('error')) {
+                return false;
+            }
+
+            logQueue.push({
+                type: 'window_error',
+                timestamp: new Date().toISOString(),
+                data: [{
+                    message: event.message,
+                    filename: event.filename,
+                    lineno: event.lineno,
+                    colno: event.colno,
+                    error: event.error ? {
+                        name: event.error.name,
+                        message: event.error.message,
+                        stack: event.error.stack
+                    } : null
+                }],
+                url: window.location.href,
+                userAgent: navigator.userAgent
+            });
+
+            scheduleFlush();
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Let the error continue to propagate
+        return false;
+    });
+    window.addEventListener('unhandledrejection', (event) => {
+        try {
+            if (!shouldCapture('error')) {
+                return false;
+            }
+
+            logQueue.push({
+                type: 'error',
+                timestamp: new Date().toISOString(),
+                data: [{
+                    message: 'Unhandled Promise Rejection',
+                    reason: toSafeValue(event.reason, new WeakSet())
+                }],
+                url: window.location.href,
+                userAgent: navigator.userAgent
+            });
+
+            scheduleFlush();
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Let the rejection continue to propagate
+        return false;
+    });
+
+    // Flush on page unload
+    window.addEventListener('beforeunload', () => {
+        if (logQueue.length > 0) {
+            navigator.sendBeacon(ENDPOINT, JSON.stringify({ logs: logQueue }));
+        }
+    });
+})();
+</script>
+</head>
+<body>
+    <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+        <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></symbol>
+        <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.5 5.5a5.4 5.4 0 0 0-7.6 0l-.9.9-.9-.9a5.4 5.4 0 0 0-7.6 7.6L12 21l8.5-7.9a5.4 5.4 0 0 0 0-7.6Z"/></symbol>
+        <symbol id="icon-familia" viewBox="0 0 24 24"><circle cx="8" cy="7" r="2.3"/><circle cx="17" cy="8" r="1.8"/><path d="M2.8 19v-2.2A5.2 5.2 0 0 1 8 11.6a5.2 5.2 0 0 1 5.2 5.2V19H2.8Zm10-5.3a4.3 4.3 0 0 1 7.7 2.6V19h-4.9"/></symbol>
+        <symbol id="icon-comercio" viewBox="0 0 24 24"><path d="M3 10h18l-1.6-6H4.6L3 10Zm2 0v10h14V10M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M9 20v-6h6v6"/></symbol>
+        <symbol id="icon-justicia" viewBox="0 0 24 24"><path d="M12 3v17M5 7h14M3 20h18M5 7l-3 6a3 3 0 0 0 6 0L5 7Zm14 0-3 6a3 3 0 0 0 6 0l-3-6Z"/></symbol>
+        <symbol id="icon-escudo" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5.2 3.2 8.8 8 11 4.8-2.2 8-5.8 8-11V5l-8-3Z"/><path d="m8.5 12 2.3 2.3 4.8-5"/></symbol>
+        <symbol id="icon-close" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+        <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+        <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    </svg>
+
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="site-header" id="inicio">
+        <div class="container header-inner">
+            <a class="brand" href="#inicio" aria-label="Ventanilla de Atención a Connacionales, inicio">
+                <img class="brand-logo" src="http://127.0.0.1:8000/assets/connacionales/images/logo-sin-fondo.png" alt="Gobierno Municipal de Nezahualcóyotl" width="2046" height="1650">
+                <span class="brand-divider" aria-hidden="true"></span>
+                <span class="brand-office">Ventanilla de Atención<br>a Connacionales</span>
+            </a>
+            <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+            <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+                <a href="#inicio" aria-current="page">Inicio</a>
+                <a href="#tramites">Trámites y servicios</a>
+                <a href="#como-ayudamos">¿Cómo te ayudamos?</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="contenido">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <p class="eyebrow"><span class="eyebrow-line"></span> Ventanilla de Atención a Connacionales</p>
+                    <h1 id="hero-title"><span>Vuelves a</span><strong>Neza</strong><em>estamos contigo <svg class="heart-icon"><use href="#icon-heart"/></svg></em></h1>
+                    <div class="hero-ribbon">Tu casa. Tu familia. Tu proyecto.</div>
+                    <p class="hero-description">Si vives en Estados Unidos u otro país y estás de visita, conoce los trámites y servicios disponibles para recibir orientación y aprovechar tu estancia en Nezahualcóyotl.</p>
+                    <a class="button button-primary" href="#tramites">Consultar trámites y servicios <svg><use href="#icon-arrow"/></svg></a>
+                    <p class="handwritten hero-handwritten">Nuestra gente, nuestra casa.</p>
+                </div>
+                <div class="hero-visual">
+                    <img src="http://127.0.0.1:8000/assets/connacionales/images/hero-familia-2.png" alt="Familia reunida contempla la ciudad al atardecer" width="1400" height="788" fetchpriority="high">
+                    <div class="hero-stamp"><span>Bienvenido<br>a casa</span><svg><use href="#icon-heart"/></svg></div>
+                    <p class="handwritten visual-caption">Siempre serás parte de Neza.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section categories-section" id="categorias" aria-labelledby="categories-title">
+            <div class="container">
+                <div class="section-heading centered"><p class="eyebrow">Un lugar para comenzar</p><h2 id="categories-title">¿En qué podemos ayudarte?</h2><p>Conoce los trámites y servicios que tenemos para ti.</p></div>
+                <div class="category-grid">
+                                                                    <article class="category-card category-familia" data-category-card="familia">
+                            <div class="category-image"><img src="http://127.0.0.1:8000/assets/connacionales/images/familia.webp" alt="" width="560" height="360" loading="lazy"><span class="category-icon"><svg><use href="#icon-familia"/></svg></span></div>
+                            <div class="category-body"><span class="category-kicker">1 servicio disponible</span><h3>Mi familia y mis documentos</h3><p>Encuentra orientación para la búsqueda de documentos relacionados con tus familiares.</p><button class="category-action" type="button" data-select-category="familia" aria-label="Ver servicios de Mi familia y mis documentos">Ver servicios <svg><use href="#icon-arrow"/></svg></button></div>
+                        </article>
+                                                                    <article class="category-card category-emprendimiento" data-category-card="emprendimiento">
+                            <div class="category-image"><img src="http://127.0.0.1:8000/assets/connacionales/images/emprendimiento.webp" alt="" width="560" height="360" loading="lazy"><span class="category-icon"><svg><use href="#icon-comercio"/></svg></span></div>
+                            <div class="category-body"><span class="category-kicker">2 servicios disponibles</span><h3>Mi proyecto en Neza</h3><p>Conoce los trámites municipales que pueden corresponder a tu actividad económica.</p><button class="category-action" type="button" data-select-category="emprendimiento" aria-label="Ver servicios de Mi proyecto en Neza">Ver servicios <svg><use href="#icon-arrow"/></svg></button></div>
+                        </article>
+                                                                    <article class="category-card category-juridico" data-category-card="juridico">
+                            <div class="category-image"><img src="http://127.0.0.1:8000/assets/connacionales/images/juridico.webp" alt="" width="560" height="360" loading="lazy"><span class="category-icon"><svg><use href="#icon-justicia"/></svg></span></div>
+                            <div class="category-body"><span class="category-kicker">1 servicio disponible</span><h3>Orientación jurídica</h3><p>Recibe orientación jurídica conforme al alcance de los servicios municipales.</p><button class="category-action" type="button" data-select-category="juridico" aria-label="Ver servicios de Orientación jurídica">Ver servicios <svg><use href="#icon-arrow"/></svg></button></div>
+                        </article>
+                                                                    <article class="category-card category-derechos-humanos" data-category-card="derechos-humanos">
+                            <div class="category-image"><img src="http://127.0.0.1:8000/assets/connacionales/images/derechos-humanos.webp" alt="" width="560" height="360" loading="lazy"><span class="category-icon"><svg><use href="#icon-escudo"/></svg></span></div>
+                            <div class="category-body"><span class="category-kicker">2 servicios disponibles</span><h3>Mis derechos</h3><p>Conoce los servicios de asesoría y atención en materia de Derechos Humanos.</p><button class="category-action" type="button" data-select-category="derechos-humanos" aria-label="Ver servicios de Mis derechos">Ver servicios <svg><use href="#icon-arrow"/></svg></button></div>
+                        </article>
+                                    </div>
+                <p class="category-note">Estas categorías facilitan la navegación y no representan una clasificación administrativa oficial.</p>
+            </div>
+        </section>
+
+        <section class="section catalog-section" id="tramites" aria-labelledby="catalog-title">
+            <div class="container">
+                <div class="section-heading"><p class="eyebrow">Catálogo de atención</p><h2 id="catalog-title">Encuentra tu trámite<br><span>o servicio.</span></h2><p>Consulta la información proporcionada por las dependencias municipales.</p></div>
+                <div class="filter-panel">
+                    <div class="search-field"><label for="catalog-search">¿Qué necesitas encontrar?</label><div class="search-input-wrap"><svg><use href="#icon-search"/></svg><input id="catalog-search" type="search" placeholder="Busca por nombre, homoclave o palabra clave" autocomplete="off"></div></div>
+                    <div class="filter-field"><label for="category-filter">Categoría</label><select id="category-filter"><option value="">Todas las categorías</option><option value="familia">Mi familia y mis documentos</option><option value="emprendimiento">Mi proyecto en Neza</option><option value="juridico">Orientación jurídica</option><option value="derechos-humanos">Mis derechos</option></select></div>
+                    <div class="filter-field"><label for="dependency-filter">Dependencia</label><select id="dependency-filter"><option value="">Todas las dependencias</option><option value="Consejería Jurídica">Consejería Jurídica</option><option value="Defensoría de los Derechos Humanos">Defensoría de los Derechos Humanos</option><option value="Dirección de Medio Ambiente">Dirección de Medio Ambiente</option><option value="Dirección de Movilidad">Dirección de Movilidad</option><option value="Secretaría del Ayuntamiento">Secretaría del Ayuntamiento</option></select></div>
+                    <button class="clear-filters" id="clear-filters" type="button">Limpiar filtros</button>
+                </div>
+                <div class="results-bar"><p id="results-count" role="status" aria-live="polite">6 trámites y servicios disponibles</p><div id="active-filters" class="active-filters" aria-label="Filtros activos"></div></div>
+                <div class="service-grid" id="service-grid">
+                                            <article class="service-card" data-service-id="archivo-panteon" data-category="familia" data-dependency="Secretaría del Ayuntamiento">
+                            <div class="service-topline"><span class="service-code">SHA/02/2026</span><span class="service-type">Mi familia y mis documentos</span></div>
+                            <h3>Búsqueda de Documentos en el Archivo de Panteón Municipal de Nezahualcóyotl</h3><p class="service-dependency">Secretaría del Ayuntamiento</p><p class="service-description">Apoyar a familiares que necesitan buscar documentos en el Archivo de Panteón Municipal.</p>
+                            <button class="service-action" type="button" data-open-service="archivo-panteon">Consultar información <svg><use href="#icon-arrow"/></svg></button>
+                        </article>
+                                            <article class="service-card" data-service-id="licencia-ambiental" data-category="emprendimiento" data-dependency="Dirección de Medio Ambiente">
+                            <div class="service-topline"><span class="service-code">DMA/21/2026</span><span class="service-type">Mi proyecto en Neza</span></div>
+                            <h3>Licencia Ambiental Municipal</h3><p class="service-dependency">Dirección de Medio Ambiente</p><p class="service-description">Orientar sobre la Licencia Ambiental Municipal cuando corresponda a una unidad económica.</p>
+                            <button class="service-action" type="button" data-open-service="licencia-ambiental">Consultar información <svg><use href="#icon-arrow"/></svg></button>
+                        </article>
+                                            <article class="service-card" data-service-id="permiso-publicitario" data-category="emprendimiento" data-dependency="Dirección de Movilidad">
+                            <div class="service-topline"><span class="service-code">DMV/14/2026</span><span class="service-type">Mi proyecto en Neza</span></div>
+                            <h3>Autorización de permiso publicitario</h3><p class="service-dependency">Dirección de Movilidad</p><p class="service-description">Orientar sobre la autorización de permiso publicitario.</p>
+                            <button class="service-action" type="button" data-open-service="permiso-publicitario">Consultar información <svg><use href="#icon-arrow"/></svg></button>
+                        </article>
+                                            <article class="service-card" data-service-id="asesoria-juridica" data-category="juridico" data-dependency="Consejería Jurídica">
+                            <div class="service-topline"><span class="service-code">CJ/01/2026</span><span class="service-type">Orientación jurídica</span></div>
+                            <h3>Asesorías jurídicas a la población</h3><p class="service-dependency">Consejería Jurídica</p><p class="service-description">Brindar orientación jurídica a la población, conforme al alcance del servicio.</p>
+                            <button class="service-action" type="button" data-open-service="asesoria-juridica">Consultar información <svg><use href="#icon-arrow"/></svg></button>
+                        </article>
+                                            <article class="service-card" data-service-id="asesoria-derechos-humanos" data-category="derechos-humanos" data-dependency="Defensoría de los Derechos Humanos">
+                            <div class="service-topline"><span class="service-code">DMDH/01/2026</span><span class="service-type">Mis derechos</span></div>
+                            <h3>Asesoría Jurídica en materia de Derechos Humanos</h3><p class="service-dependency">Defensoría de los Derechos Humanos</p><p class="service-description">Brindar asesoría jurídica en materia de Derechos Humanos.</p>
+                            <button class="service-action" type="button" data-open-service="asesoria-derechos-humanos">Consultar información <svg><use href="#icon-arrow"/></svg></button>
+                        </article>
+                                            <article class="service-card" data-service-id="quejas-derechos-humanos" data-category="derechos-humanos" data-dependency="Defensoría de los Derechos Humanos">
+                            <div class="service-topline"><span class="service-code">DMDH/02/2026</span><span class="service-type">Mis derechos</span></div>
+                            <h3>Recepción de quejas por presuntas violaciones a los Derechos Humanos</h3><p class="service-dependency">Defensoría de los Derechos Humanos</p><p class="service-description">Recibir o canalizar quejas por presuntas violaciones a Derechos Humanos.</p>
+                            <button class="service-action" type="button" data-open-service="quejas-derechos-humanos">Consultar información <svg><use href="#icon-arrow"/></svg></button>
+                        </article>
+                                    </div>
+                <div class="empty-state" id="empty-state" hidden><svg><use href="#icon-search"/></svg><h3>No encontramos trámites o servicios que coincidan con tu búsqueda.</h3><p>Intenta con otra palabra o modifica los filtros.</p><button class="button button-primary" type="button" id="empty-reset">Restablecer filtros</button></div>
+            </div>
+        </section>
+
+        <section class="help-section" id="como-ayudamos" aria-labelledby="help-title">
+            <div class="container"><div class="section-heading centered"><p class="eyebrow">Acompañamiento cercano</p><h2 id="help-title">¿Cómo te ayudamos?</h2><p>Un camino claro para encontrar la orientación que necesitas.</p></div>
+                <ol class="steps-grid">
+                    <li><span class="step-number">01</span><span class="step-icon"><svg><use href="#icon-heart"/></svg></span><h3>Te escuchamos.</h3><p>Conocemos tus necesidades.</p></li>
+                    <li><span class="step-number">02</span><span class="step-icon"><svg><use href="#icon-search"/></svg></span><h3>Identificamos tu trámite.</h3><p>Te ayudamos a reconocer el trámite o servicio que necesitas.</p></li>
+                    <li><span class="step-number">03</span><span class="step-icon"><svg><use href="#icon-familia"/></svg></span><h3>Te orientamos y canalizamos.</h3><p>Identificamos la dependencia que puede brindarte atención.</p></li>
+                    <li><span class="step-number">04</span><span class="step-icon"><svg><use href="#icon-arrow"/></svg></span><h3>Te damos tu ruta.</h3><p>Te orientamos sobre los pasos a seguir.</p></li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="contact-section" id="contacto" aria-labelledby="contact-title"><div class="container contact-grid"><div><p class="eyebrow">Aquí comienza tu regreso</p><h2 id="contact-title">Estamos<br><em>contigo.</em></h2><p class="handwritten">Bienvenido a casa.</p><p>Neza te recibe siempre.</p></div><div class="contact-card"><h3>Ventanilla de Atención a Connacionales</h3><div class="contact-item"><svg><use href="#icon-pin"/></svg><p><strong>Palacio Municipal de Nezahualcóyotl</strong><br>Av. Chimalhuacán s/n, Col. Benito Juárez</p></div><div class="contact-item"><svg><use href="#icon-clock"/></svg><p><strong>Horario de referencia</strong><br>Lunes a viernes, de 9:00 a 18:00 horas</p></div><p class="validation-note">Lugar, dirección y horario pendientes de confirmación institucional antes de publicar.</p></div></div></section>
+    </main>
+
+    <footer class="site-footer"><div class="footer-skyline" aria-hidden="true"></div><div class="container footer-inner"><div class="footer-identity"><span class="footer-logo-wrap"><img src="http://127.0.0.1:8000/assets/connacionales/images/logo-sin-fondo.png" alt="Gobierno Municipal de Nezahualcóyotl" width="2046" height="1650" loading="lazy"></span><span>Ciudad de todas y todos</span></div><p>Ventanilla de Atención a Connacionales<br>Juntos construimos un mejor Neza.</p><span>@GobNeza</span></div></footer>
+
+    <dialog class="service-dialog" id="service-dialog" aria-labelledby="dialog-title"><div class="dialog-shell"><div class="dialog-header"><div><span id="dialog-code" class="service-code"></span><h2 id="dialog-title"></h2><p id="dialog-meta"></p></div><button class="dialog-close" type="button" id="dialog-close" aria-label="Cerrar detalle"><svg><use href="#icon-close"/></svg></button></div><div class="dialog-content" id="dialog-content"></div><div class="dialog-actions"><button type="button" id="copy-service">Copiar información</button><button type="button" id="print-service">Imprimir información</button><button type="button" id="close-service">Cerrar detalle</button></div></div></dialog>
+    <div class="toast" id="action-toast" role="status" aria-live="polite"></div>
+    <div class="print-sheet" id="print-sheet" aria-hidden="true"></div>
+</body>
+</html>
