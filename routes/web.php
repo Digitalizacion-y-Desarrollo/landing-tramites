@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Admin\EstadisticasController;
+use App\Http\Controllers\AnalyticsController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -16,4 +18,12 @@ Route::get('/', function () {
 
 Route::get('/connacionales', function () {
     return redirect()->route('connacionales.index');
+});
+
+Route::post('/analytics/events', [AnalyticsController::class, 'store'])
+    ->middleware('throttle:120,1')->name('analytics.events');
+
+Route::middleware(['auth.basic', 'can:view-analytics'])->prefix('admin/estadisticas')->name('admin.estadisticas.')->group(function (): void {
+    Route::get('/', [EstadisticasController::class, 'index'])->name('index');
+    Route::get('/datos', [EstadisticasController::class, 'data'])->name('data');
 });

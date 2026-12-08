@@ -156,6 +156,7 @@
             dialogContent.append(section);
         }
         dialog.showModal();
+        window.connacionalesAnalytics?.track('tramite_view', service.id);
         document.querySelector('#dialog-close').focus();
     }
 
@@ -223,6 +224,7 @@
         if (!selectedService) return;
         try {
             await navigator.clipboard.writeText(serviceAsText(selectedService));
+            window.connacionalesAnalytics?.track('tramite_copy', selectedService.id);
             notify('Información copiada al portapapeles.');
         } catch {
             notify('No fue posible copiar la información. Revisa los permisos del navegador.');
@@ -238,6 +240,7 @@
             element('p', '', `${selectedService.homoclave} · ${selectedService.dependencia}`),
             dialogContent.cloneNode(true),
         );
+        window.connacionalesAnalytics?.track('tramite_print', selectedService.id);
         window.print();
     });
     menuToggle.addEventListener('click', () => {

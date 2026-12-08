@@ -2,15 +2,15 @@
 
 Landing institucional **«Vuelves a Neza, estamos contigo»**. Muestra seis trámites y servicios, permite buscarlos y filtrarlos, y presenta sus requisitos y modalidades de atención. La página pública está en la ruta **`/`**; `/connacionales` redirige a ella.
 
-El catálogo se lee de un archivo PHP. La landing no necesita una base de datos, autenticación ni un proceso de compilación de JavaScript para funcionar.
+El catálogo se lee de un archivo PHP. La landing puede mostrar los trámites sin base de datos ni compilación. El registro de estadísticas y el panel administrativo sí requieren una base de datos y recursos compilados con Vite.
 
 ## Requisitos
 
 - PHP 8.3 o superior, con las extensiones que exige Composer para este proyecto.
 - Composer 2.
 - Un servidor local que apunte al directorio `public/`, o el servidor de desarrollo de Artisan.
-- Node.js `^20.19.0` o `>=22.12.0` y npm **solo** si se van a trabajar los recursos de Vite.
-- MySQL **solo** si se elige usar las tablas y los controladores de sesión, caché o cola basados en base de datos.
+- Node.js `^20.19.0` o `>=22.12.0` y npm para compilar el dashboard.
+- MySQL para habilitar las estadísticas en la configuración de referencia. Las pruebas automatizadas usan SQLite.
 
 Use `php -v` y `composer -V` para comprobar las herramientas antes de instalar.
 
@@ -35,7 +35,7 @@ CACHE_STORE=file
 QUEUE_CONNECTION=sync
 ```
 
-Configure `APP_URL` con la dirección de su entorno local. Los valores `DB_*` del ejemplo pueden permanecer sin uso en este modo. Después arranque la aplicación:
+Configure `APP_URL` con la dirección de su entorno local. Los valores `DB_*` del ejemplo pueden permanecer sin uso en este modo; los eventos no se guardarán y el panel administrativo no estará disponible. Después arranque la aplicación:
 
 ```powershell
 php artisan serve --no-interaction
@@ -76,7 +76,33 @@ El archivo `.env.example` propone MySQL y usa `database` para sesiones, caché y
 php artisan migrate --no-interaction
 ```
 
-La conexión MySQL de `config/database.php` fija el motor **InnoDB**, necesario en instalaciones cuyo motor predeterminado es MyISAM y limita la longitud de los índices. Las tablas creadas por estas migraciones pertenecen al esqueleto Laravel; el catálogo de la landing sigue almacenado en `resources/data/connacionales.php`.
+La conexión MySQL de `config/database.php` fija el motor **InnoDB**, necesario en instalaciones cuyo motor predeterminado es MyISAM y limita la longitud de los índices. Las migraciones incluyen las tablas de analítica y el permiso administrativo en `users`; el catálogo de la landing sigue almacenado en `resources/data/connacionales.php`.
+
+## Habilitar el dashboard de estadísticas
+
+Use una conexión de base de datos configurada en `.env`. Desde la raíz del proyecto:
+
+```powershell
+composer install
+npm ci
+php artisan migrate --no-interaction
+npm run build
+php artisan analytics:admin
+```
+
+`analytics:admin` solicita un correo, un nombre y una contraseña de al menos 12 caracteres. Si el correo ya existe, habilita a ese usuario como administrador sin cambiar su contraseña. Abra `/admin/estadisticas` e identifíquese con el correo y la contraseña mediante la autenticación básica del navegador. Solo los usuarios con `is_admin = true` pueden consultar la vista y el endpoint de datos. El servidor debe usar **HTTPS** fuera del entorno local para proteger estas credenciales y permitir la generación segura de identificadores de sesión del navegador.
+
+El panel consulta `GET /admin/estadisticas/datos` al cambiar los filtros y al pulsar **Actualizar datos**. La landing registra eventos en `POST /analytics/events`: `page_view`, `catalog_view`, `tramite_view`, `tramite_copy`, `tramite_print` y `engagement_time`. No se crean eventos históricos ni datos simulados. Los eventos se almacenan en UTC, se agrupan para el panel en `America/Mexico_City` y se deduplican por UUID.
+
+Las visitas son visualizaciones de la landing; las sesiones son identificadores seudónimos con una ventana de actividad de 30 minutos. La tasa de consulta es **sesiones con al menos una apertura / sesiones con visita × 100**. El promedio diario incluye días sin visitas. La permanencia es una estimación de segundos activos en pestañas visibles y excluye las sesiones sin medición. El embudo cuenta sesiones distintas y exige acceso, exploración, consulta y acción en ese orden. Las solicitudes de impresión no confirman que el navegador haya impreso físicamente.
+
+La conservación predeterminada es de 365 días. Ajuste `ANALYTICS_RETENTION_DAYS` en `.env` si su política institucional requiere otro plazo (mínimo 30 días). Configure el programador de Laravel para ejecutar `php artisan schedule:run` cada minuto; este ejecuta `analytics:prune` diariamente. También puede ejecutarlo manualmente:
+
+```powershell
+php artisan analytics:prune --no-interaction
+```
+
+El registro no guarda nombres de visitantes, correos, CURP, domicilios, contenido copiado ni direcciones IP completas en las tablas de analítica. La clasificación de dispositivos se basa en el agente de usuario y puede ser imprecisa. Bloqueadores, falta de conectividad y cierres abruptos pueden causar pérdida de eventos. Antes de publicar, valide con el área responsable la política institucional de privacidad y el plazo de conservación.
 
 ## Estructura y cambios de contenido
 
@@ -88,7 +114,12 @@ La conexión MySQL de `config/database.php` fija el motor **InnoDB**, necesario 
 | `config/connacionales.php` | Datos de contacto de la ventanilla. |
 | `public/assets/connacionales/css/landing.css` | Diseño adaptable. |
 | `public/assets/connacionales/js/landing.js` | Menú, búsqueda, filtros y fichas. |
+| `public/assets/connacionales/js/analytics.js` | Registro de eventos y estimación de tiempo activo. |
 | `public/assets/connacionales/js/animations.js` | Animaciones de scroll. |
+| `app/Services/EstadisticasService.php` | Consultas, tasas, comparaciones y embudo. |
+| `resources/views/admin/estadisticas/index.blade.php` | Panel administrativo. |
+| `resources/js/admin/estadisticas.js` | Filtros, tabla, Chart.js y GSAP. |
+| `resources/css/admin/estadisticas.css` | Diseño responsivo del panel. |
 | `public/assets/connacionales/js/vendor/` | Copias locales de GSAP y ScrollTrigger. |
 | `public/assets/connacionales/images/` | Logotipos y fotografías. |
 
@@ -108,4 +139,4 @@ php artisan test --compact
 - **Imágenes o scripts sin cargar:** confirme que el servidor apunta a `public/` y que se copió completo `public/assets/connacionales/`.
 - **Error de índice MySQL 1071:** confirme que la conexión usa InnoDB y que las migraciones se ejecutan en una base de datos limpia o correctamente preparada.
 
-Si modifica los recursos de Vite que usa el proyecto fuera de esta landing, instale Node.js según los requisitos anteriores y ejecute `npm ci` y `npm run build`.
+Después de modificar los recursos del panel, ejecute `npm ci` cuando cambien las dependencias y `npm run build` para generar los archivos de producción.
