@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#801330">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="analytics-endpoint" content="{{ route('analytics.events') }}">
     <meta name="description" content="Consulta los trámites y servicios de la Ventanilla de Atención a Connacionales de Nezahualcóyotl. Conoce las dependencias responsables, requisitos y modalidades de atención.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Vuelves a Neza, estamos contigo | Atención a Connacionales">
@@ -17,7 +16,7 @@
     <script src="{{ asset('assets/connacionales/js/vendor/gsap.min.js') }}" defer></script>
     <script src="{{ asset('assets/connacionales/js/vendor/ScrollTrigger.min.js') }}" defer></script>
     <script src="{{ asset('assets/connacionales/js/landing.js') }}" defer></script>
-    <script src="{{ asset('assets/connacionales/js/analytics.js') }}" defer></script>
+    <script src="{{ asset('assets/connacionales/js/analytics.js') }}?v={{ filemtime(public_path('assets/connacionales/js/analytics.js')) }}" defer></script>
     <script src="{{ asset('assets/connacionales/js/animations.js') }}" defer></script>
 </head>
 <body id="inicio">

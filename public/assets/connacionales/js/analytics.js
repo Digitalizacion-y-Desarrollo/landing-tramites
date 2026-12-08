@@ -3,9 +3,9 @@
 
     if (!crypto.randomUUID) return;
 
-    const endpoint = document.querySelector('meta[name="analytics-endpoint"]')?.content;
+    const endpoint = `${window.location.pathname.replace(/\/+$/, '')}/analytics/events`;
     const csrf = document.querySelector('meta[name="csrf-token"]')?.content;
-    if (!endpoint || !csrf) return;
+    if (!csrf) return;
 
     const storageKey = 'connacionales.analytics.session';
     const now = Date.now();
