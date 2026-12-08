@@ -15,7 +15,7 @@
     <script>window.connacionalesCatalog = {{ Illuminate\Support\Js::from($servicios->all()) }}; window.connacionalesCategories = {{ Illuminate\Support\Js::from($categorias) }};</script>
     <script src="{{ asset('assets/connacionales/js/vendor/gsap.min.js') }}" defer></script>
     <script src="{{ asset('assets/connacionales/js/vendor/ScrollTrigger.min.js') }}" defer></script>
-    <script src="{{ asset('assets/connacionales/js/landing.js') }}" defer></script>
+    <script src="{{ asset('assets/connacionales/js/landing.js') }}?v={{ filemtime(public_path('assets/connacionales/js/landing.js')) }}" defer></script>
     <script src="{{ asset('assets/connacionales/js/analytics.js') }}?v={{ filemtime(public_path('assets/connacionales/js/analytics.js')) }}" defer></script>
     <script src="{{ asset('assets/connacionales/js/animations.js') }}" defer></script>
 </head>
