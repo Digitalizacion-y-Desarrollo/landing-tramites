@@ -6,8 +6,6 @@
     <meta name="theme-color" content="#801330">
     <title>Estadísticas y analítica | Ventanilla de Atención a Connacionales</title>
     <link rel="icon" type="image/png" href="{{ asset('assets/connacionales/images/logo-sin-fondo.png') }}">
-    <meta name="statistics-endpoint" content="{{ route('admin.estadisticas.data') }}">
-    <meta name="report-endpoint" content="{{ route('admin.estadisticas.informe') }}">
     @vite(['resources/css/admin/estadisticas.css', 'resources/js/admin/estadisticas.js'])
 </head>
 <body>

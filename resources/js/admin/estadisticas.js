@@ -4,8 +4,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const endpoint = document.querySelector('meta[name="statistics-endpoint"]').content;
-const reportEndpoint = document.querySelector('meta[name="report-endpoint"]').content;
+const dashboardPath = window.location.pathname.replace(/\/+$/, '');
+const endpoint = `${dashboardPath}/datos`;
+const reportEndpoint = `${dashboardPath}/informe`;
 const form = document.querySelector('#filters');
 const period = document.querySelector('#period');
 const customDates = document.querySelector('#custom-dates');
