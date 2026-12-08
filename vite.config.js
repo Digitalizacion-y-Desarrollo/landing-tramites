@@ -11,6 +11,8 @@ export default defineConfig({
                 'resources/js/app.js',
                 'resources/css/admin/estadisticas.css',
                 'resources/js/admin/estadisticas.js',
+                'resources/css/admin/informe.css',
+                'resources/js/admin/informe.js',
             ],
             refresh: true,
             fonts: [

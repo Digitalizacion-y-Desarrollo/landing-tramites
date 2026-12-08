@@ -7,6 +7,7 @@
     <title>Estadísticas y analítica | Ventanilla de Atención a Connacionales</title>
     <link rel="icon" type="image/png" href="{{ asset('assets/connacionales/images/logo-sin-fondo.png') }}">
     <meta name="statistics-endpoint" content="{{ route('admin.estadisticas.data') }}">
+    <meta name="report-endpoint" content="{{ route('admin.estadisticas.informe') }}">
     @vite(['resources/css/admin/estadisticas.css', 'resources/js/admin/estadisticas.js'])
 </head>
 <body>
@@ -22,25 +23,13 @@
     </header>
 
     <main id="contenido" class="wrap">
-        <header class="print-report-header">
-            <div class="print-report-brand">
-                <img src="{{ asset('assets/connacionales/images/logo-sin-fondo.png') }}" alt="" width="84" height="68">
-                <div><span>Gobierno Municipal de Nezahualcóyotl</span><strong>Ventanilla de Atención a Connacionales</strong></div>
-            </div>
-            <div class="print-report-title">
-                <p>INFORME EJECUTIVO · ANALÍTICA DIGITAL</p>
-                <h1>Alcance e interés en trámites y servicios</h1>
-                <span id="print-report-period">Periodo pendiente</span>
-            </div>
-            <div class="print-report-meta"><span id="print-report-comparison"></span><span id="print-report-updated"></span></div>
-        </header>
         <section class="page-heading reveal" aria-labelledby="page-title">
             <div>
                 <p class="eyebrow"><span class="eyebrow-line"></span> Inteligencia de servicio</p>
                 <h1 id="page-title">Estadísticas <span>y analítica.</span></h1>
                 <p>Monitorea el alcance de la plataforma y conoce el comportamiento de los ciudadanos al consultar los trámites y servicios.</p>
             </div>
-            <div class="update-panel"><span class="update-label">Última consulta</span><strong id="updated-at">Pendiente</strong><button id="refresh" class="button primary" type="button">↻ &nbsp; Actualizar datos</button><button id="export-pdf" class="button export-button" type="button" disabled>↓ &nbsp; Exportar informe PDF</button><small>En el diálogo, selecciona «Guardar como PDF».</small></div>
+            <div class="update-panel"><span class="update-label">Última consulta</span><strong id="updated-at">Pendiente</strong><button id="refresh" class="button primary" type="button">↻ &nbsp; Actualizar datos</button><button id="export-pdf" class="button export-button" type="button" disabled>↗ &nbsp; Crear informe PDF</button><small>Abre un informe independiente con análisis y tablas.</small></div>
         </section>
 
         <form id="filters" class="filter-panel reveal">

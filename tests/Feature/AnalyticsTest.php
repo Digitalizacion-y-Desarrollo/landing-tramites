@@ -131,6 +131,26 @@ class AnalyticsTest extends TestCase
         $this->assertDatabaseCount('analytics_sessions', 1);
     }
 
+    public function test_the_independent_report_is_protected_and_explains_the_selected_real_period(): void
+    {
+        $this->get(route('admin.estadisticas.informe'))->assertUnauthorized();
+        $user = User::factory()->create();
+        $this->actingAs($user)->get(route('admin.estadisticas.informe'))->assertForbidden();
+
+        $this->event((string) Str::uuid(), 'page_view');
+        $admin = User::factory()->create(['is_admin' => true]);
+        $this->actingAs($admin)->get(route('admin.estadisticas.informe', ['period' => 'today']))
+            ->assertOk()
+            ->assertSee('Resumen ejecutivo')
+            ->assertSee('Definiciones y límites')
+            ->assertViewHas('datos', fn (array $datos): bool => $datos['metrics']['visits'] === 1)
+            ->assertViewHas('analisis', fn (array $analisis): bool => count($analisis['services']) > 0);
+
+        $this->actingAs($admin)->getJson(route('admin.estadisticas.informe', [
+            'period' => 'custom', 'from' => '2026-12-09', 'to' => '2026-12-08',
+        ]))->assertUnprocessable();
+    }
+
     private function event(string $token, string $type, ?string $tramite = null, ?string $uuid = null, ?int $seconds = null): TestResponse
     {
         return $this->postJson(route('analytics.events'), array_filter([
