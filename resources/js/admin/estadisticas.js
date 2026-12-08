@@ -20,6 +20,7 @@ let requestId = 0;
 let tablePage = 1;
 let sortKey = 'views';
 let sortAscending = false;
+let isPrinting = false;
 
 Chart.defaults.font.family = 'Inter, Arial, sans-serif';
 Chart.defaults.color = colors.muted;
@@ -140,8 +141,8 @@ function renderRanking(target, items, total, previous) {
 
 function renderTable() {
     if (!current) return;
-    const query = document.getElementById('table-search').value.trim().toLocaleLowerCase('es-MX');
-    const department = document.getElementById('department-filter').value;
+    const query = isPrinting ? '' : document.getElementById('table-search').value.trim().toLocaleLowerCase('es-MX');
+    const department = isPrinting ? '' : document.getElementById('department-filter').value;
     const filtered = current.tramites.filter((item) =>
         (!department || item.department === department) &&
         (!query || [item.name, item.code, item.department].some((text) => text.toLocaleLowerCase('es-MX').includes(query))));
@@ -155,11 +156,12 @@ function renderTable() {
     tablePage = Math.min(tablePage, pageCount);
     const tbody = document.getElementById('service-rows');
     tbody.replaceChildren();
-    filtered.slice((tablePage - 1) * 10, tablePage * 10).forEach((item, index) => {
+    const displayed = isPrinting ? filtered : filtered.slice((tablePage - 1) * 10, tablePage * 10);
+    displayed.forEach((item, index) => {
         const row = node('tr');
         const previous = current.comparison?.tramites?.[item.id];
         [
-            (tablePage - 1) * 10 + index + 1, item.code, item.name, item.department,
+            (isPrinting ? index : (tablePage - 1) * 10 + index) + 1, item.code, item.name, item.department,
             value(item.views), value(item.view_sessions), value(item.copies), value(item.prints),
             rate(item.consultation_rate), rate(item.action_rate),
             current.comparison ? delta(item.views, previous ?? 0) : '—',
@@ -254,9 +256,41 @@ function render(data) {
     renderTable();
     renderFunnel(data);
     renderCharts(data);
+    document.getElementById('export-pdf').disabled = false;
+}
+
+function preparePrint() {
+    if (!current || isPrinting) return;
+    isPrinting = true;
+    renderTable();
+    const printDate = (date) => new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`));
+    const selectedPeriod = `${printDate(current.period.from)} al ${printDate(current.period.to)} · Ciudad de México`;
+    set('#print-report-period', selectedPeriod);
+    set('#print-report-comparison', current.comparison
+        ? `Comparación: ${printDate(current.comparison.from)} al ${printDate(current.comparison.to)}`
+        : 'Periodo sin comparación');
+    set('#print-report-updated', `Datos consultados: ${document.getElementById('updated-at').textContent}`);
+    for (const [id, chart] of charts) {
+        chart.stop();
+        const wide = document.getElementById(id).closest('.panel-wide');
+        chart.resize(wide ? 980 : 470, wide ? (id === 'visits-chart' ? 245 : 235) : 200);
+        chart.update('none');
+    }
+}
+
+function restoreAfterPrint() {
+    if (!isPrinting) return;
+    isPrinting = false;
+    renderTable();
+    for (const chart of charts.values()) {
+        chart.resize();
+        chart.update('none');
+    }
+    document.getElementById('export-pdf').disabled = false;
 }
 
 async function load() {
+    document.getElementById('export-pdf').disabled = true;
     if (period.value === 'custom') {
         const from = document.getElementById('date-from').value;
         const to = document.getElementById('date-to').value;
@@ -287,6 +321,7 @@ async function load() {
         if (error.name === 'AbortError') return;
         status.textContent = 'No fue posible obtener las estadísticas. Intenta actualizar nuevamente.';
         status.classList.add('error');
+        document.getElementById('export-pdf').disabled = !current;
     } finally {
         if (id === requestId) document.body.classList.remove('loading');
     }
@@ -299,6 +334,12 @@ period.addEventListener('change', () => {
 form.addEventListener('change', (event) => { if (event.target !== period) load(); });
 form.addEventListener('submit', (event) => { event.preventDefault(); load(); });
 document.getElementById('refresh').addEventListener('click', load);
+document.getElementById('export-pdf').addEventListener('click', () => {
+    if (!current) return;
+    window.print();
+});
+window.addEventListener('beforeprint', preparePrint);
+window.addEventListener('afterprint', restoreAfterPrint);
 document.getElementById('table-search').addEventListener('input', () => { tablePage = 1; renderTable(); });
 document.getElementById('department-filter').addEventListener('change', () => { tablePage = 1; renderTable(); });
 document.querySelectorAll('[data-sort]').forEach((button) => button.addEventListener('click', () => {

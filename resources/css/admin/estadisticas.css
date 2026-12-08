@@ -29,9 +29,14 @@ h1 span{color:var(--wine)}
 .update-panel{display:grid;gap:5px;min-width:215px;text-align:right}
 .update-label{text-transform:uppercase;letter-spacing:.11em;font-size:.65rem;font-weight:800;color:var(--muted)}
 .update-panel strong{font-size:.86rem}
+.update-panel small{color:var(--muted);font-size:.7rem}
 .button{border:0;border-radius:8px;padding:11px 16px;font-size:.85rem;font-weight:700;min-height:42px}
 .primary{background:var(--wine);color:white;box-shadow:0 8px 18px rgba(128,19,48,.14)}
 .primary:hover{background:var(--dark)}
+.export-button{background:#fff;color:var(--wine);border:1px solid var(--wine)}
+.export-button:hover:not(:disabled){background:#faedf1}
+.export-button:disabled{opacity:.5;cursor:not-allowed}
+.print-report-header{display:none}
 .filter-panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:20px;box-shadow:var(--shadow)}
 .filter-title{display:flex;align-items:center;gap:13px}
 .filter-title>div{display:grid}
@@ -145,3 +150,80 @@ td.numeric{text-align:right;white-space:nowrap}
 @media(max-width:650px){.wrap{width:min(100% - 28px,1390px)}.header-content{height:70px}.admin-tag{display:none}.page-heading{padding:34px 0 22px;display:block}.update-panel{text-align:left;margin-top:22px}.filter-panel{padding:17px}.filter-controls{width:100%;display:grid}.custom-dates{flex-wrap:wrap}.section{padding-top:39px}.section-heading{display:block}.section-heading>p{margin-top:8px}.kpi-grid,.chart-grid{grid-template-columns:1fr}.panel-wide{grid-column:auto}.kpi{min-height:160px}.chart-box.tall{height:280px}.chart-box{height:250px}.table-toolbar{display:grid}.table-toolbar input{width:100%}.table-toolbar>span{margin-left:0}.admin-footer .wrap{display:block}.admin-footer span{display:block;margin-top:6px}}
 @media(max-width:360px){.kpi{padding:19px}.identity b{font-size:.75rem}.identity small{font-size:.66rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+@page{
+    size:A4 landscape;
+    margin:12mm 12mm 16mm;
+    @bottom-left{content:"Ventanilla de Atención a Connacionales · Nezahualcóyotl";font:8pt Arial,sans-serif;color:#64748b}
+    @bottom-right{content:"Página " counter(page);font:8pt Arial,sans-serif;color:#64748b}
+}
+@media print{
+    html,body{background:#fff!important;color:#18212b!important;font:9pt/1.35 Arial,sans-serif}
+    body{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+    .wrap{width:100%;max-width:none;margin:0}
+    .skip-link,.admin-header,.page-heading,.filter-panel,.status,.notice,.admin-footer,.table-toolbar,.table-pagination{display:none!important}
+    .print-report-header{display:block;border-top:5mm solid #801330;padding:5mm 0 5mm;border-bottom:1px solid #d8d2cd;margin-bottom:6mm}
+    .print-report-brand{display:flex;align-items:center;gap:4mm}
+    .print-report-brand img{width:20mm;height:15mm;object-fit:contain}
+    .print-report-brand div{display:grid;line-height:1.3}
+    .print-report-brand span{font-size:8pt;color:#64748b}
+    .print-report-brand strong{font-size:10pt;color:#801330}
+    .print-report-title{margin-top:5mm}
+    .print-report-title p{font-size:8pt;font-weight:700;letter-spacing:.12em;color:#967124;margin:0 0 1mm}
+    .print-report-title h1{font-size:20pt;line-height:1.1;margin:0 0 2mm;color:#18212b}
+    .print-report-title>span{font-size:9pt;color:#344b63}
+    .print-report-meta{display:flex;justify-content:space-between;gap:8mm;margin-top:3mm;font-size:7.5pt;color:#64748b}
+    .section{padding-top:0;margin:0 0 7mm;opacity:1!important;transform:none!important}
+    .section[aria-labelledby="reach-title"],.section[aria-labelledby="services-title"],.section[aria-labelledby="table-title"],.section[aria-labelledby="funnel-title"]{break-before:page;page-break-before:always}
+    .section-heading{margin:0 0 4mm;break-after:avoid;page-break-after:avoid}
+    .section-heading h2{font-size:15pt}
+    .section-heading p:last-child:not(.eyebrow),.section-heading>p{font-size:8pt}
+    .eyebrow{font-size:7pt;margin-bottom:1mm}
+    .kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm}
+    .kpi,.panel{box-shadow:none;border:1px solid #e5e1dc;border-radius:2mm;break-inside:avoid;page-break-inside:avoid}
+    .kpi{min-height:32mm;padding:4mm 5mm}
+    .kpi:before{left:5mm}
+    .kpi-icon{right:4mm;top:4mm;width:7mm;height:7mm}
+    .kpi-label{font-size:7.5pt;margin-bottom:1mm}
+    .kpi strong{font-size:17pt}
+    .kpi small,.kpi p{font-size:7pt;margin-top:1mm}
+    .chart-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:3mm}
+    .panel{padding:4mm}
+    .panel-wide{grid-column:1/-1}
+    .panel-head{margin-bottom:2mm}
+    .panel h3{font-size:10pt}
+    .panel-head p,.panel-foot,.insight-row span{font-size:7.5pt}
+    .chart-box,.chart-box.compact{height:53mm!important}
+    .chart-box.tall{height:65mm!important}
+    .chart-box.services{height:63mm!important}
+    .donut-center strong{font-size:16pt}
+    .device-legend{grid-template-columns:repeat(2,1fr);gap:1mm 4mm}
+    .device-legend>div{font-size:7pt}
+    .insight-row{margin-top:2mm;padding-top:2mm}
+    .ranking li{padding:2mm 0}
+    .rank-body strong{font-size:7.5pt}
+    .rank-body small{font-size:7pt}
+    .table-panel{padding:0;overflow:visible}
+    .table-scroll{overflow:visible}
+    table{min-width:0;width:100%;font-size:6.5pt;table-layout:fixed}
+    thead{display:table-header-group}
+    tr{break-inside:avoid;page-break-inside:avoid}
+    th,td{padding:2mm 1.2mm;overflow-wrap:anywhere}
+    th{font-size:6.5pt;white-space:normal}
+    th button{font-size:inherit}
+    th:nth-child(1){width:4%}
+    th:nth-child(2){width:9%}
+    th:nth-child(3){width:20%}
+    th:nth-child(4){width:13%}
+    th:nth-child(5),th:nth-child(6),th:nth-child(7),th:nth-child(8){width:8%}
+    th:nth-child(9),th:nth-child(10){width:7%}
+    th:nth-child(11){width:10%}
+    td:nth-child(3),td:nth-child(4){min-width:0}
+    td.numeric{white-space:normal}
+    .table-note{padding:3mm;margin:0}
+    .funnel-panel{padding:5mm}
+    .funnel{gap:5mm}
+    .funnel-track{height:8mm}
+    .funnel-note{margin-top:5mm}
+    .methodology{margin:5mm 0 0;padding:3mm 4mm;break-inside:avoid}
+}
