@@ -100,14 +100,15 @@ function renderCharts(data) {
     const services = data.tramites;
     const labels = services.map((item) => item.name.length > 42 ? `${item.name.slice(0, 39)}…` : item.name);
     const horizontal = (id, field, color) => {
+        const total = services.reduce((sum, item) => sum + item[field], 0);
         document.getElementById(id).parentElement.style.height = `${Math.max(260, services.length * 39)}px`;
         plot(id, 'bar', labels, [dataset('Total', services.map((item) => item[field]), color)],
             { indexAxis: 'y', scales: axes(true), plugins: { tooltip: { callbacks: {
                 title: (items) => services[items[0].dataIndex]?.name ?? '',
                 label: (context) => {
                     const item = services[context.dataIndex];
-                    const share = data.metrics.tramite_views ? item.views / data.metrics.tramite_views * 100 : 0;
-                    return [`${item.code} · ${item.department}`, `${context.dataset.label}: ${value(context.parsed.x)}`, `Participación en visualizaciones: ${rate(share)}`];
+                    const share = total ? item[field] / total * 100 : 0;
+                    return [`${item.code} · ${item.department}`, `${context.dataset.label}: ${value(context.parsed.x)}`, `Participación: ${rate(share)}`];
                 },
             } } } });
     };
@@ -124,7 +125,7 @@ function renderRanking(target, items, total, previous) {
         const position = node('span', 'rank-position', String(index + 1).padStart(2, '0'));
         const body = node('div', 'rank-body');
         const title = node('strong', '', item.name);
-        const meta = node('small', '', `${item.code} · ${item.department}`);
+        const meta = node('small', '', `${item.code} · ${item.department} · ${rate(total ? item.views / total * 100 : 0)} del total`);
         const line = node('div', 'rank-line');
         const fill = node('span');
         fill.style.width = `${total ? item.views / total * 100 : 0}%`;
@@ -193,7 +194,7 @@ function renderFunnel(data) {
         const bar = node('span');
         bar.style.width = `${Math.max(4, overall ?? 0)}%`;
         track.append(bar);
-        item.append(heading, track, node('p', '', `${rate(overall)} del acceso · ${rate(step)} de la etapa anterior${index ? ` · ${value(prior - count)} no avanzaron` : ''}`));
+        item.append(heading, track, node('p', '', `${rate(overall)} del acceso · ${rate(step)} de la etapa anterior${index ? ` · ${value(prior - count)} no avanzaron (${rate(step === null ? null : 100 - step)} de pérdida)` : ''}`));
         list.append(item);
     });
 }
@@ -215,8 +216,17 @@ function render(data) {
     set('#peak-day-value', value(metrics.peak_day_visits));
     set('#daily-average', value(metrics.daily_average));
     set('#peak-hour', metrics.peak_hour === null ? 'Sin datos' : `${String(metrics.peak_hour).padStart(2, '0')}:00 · ${value(metrics.peak_hour_visits)} visitas`);
+    const windows = Array.from({ length: 21 }, (_, hour) => ({
+        hour, total: data.hourly_visits.slice(hour, hour + 4).reduce((sum, count) => sum + count, 0),
+    }));
+    const busiestWindow = windows.sort((a, b) => b.total - a.total || a.hour - b.hour)[0];
+    set('#peak-window', busiestWindow.total ? `${String(busiestWindow.hour).padStart(2, '0')}:00–${String(busiestWindow.hour + 4).padStart(2, '0')}:00 · ${value(busiestWindow.total)} visitas` : 'Sin datos');
     set('#duration-median', duration(metrics.duration_median));
+    const durationPeak = Math.max(...data.duration_trend.filter((seconds) => seconds !== null), 0);
+    set('#duration-peak', durationPeak ? `${data.labels[data.duration_trend.indexOf(durationPeak)]} · ${duration(durationPeak)}` : 'Sin datos');
     set('#consultation-detail', `${value(metrics.consulting_sessions)} con consulta · ${value(metrics.sessions - metrics.consulting_sessions)} sin consulta`);
+    set('#device-total', value(metrics.visits));
+    set('#consultation-center', rate(metrics.consultation_rate));
     set('#copies-total', `${value(metrics.copies)} operaciones exitosas`);
     set('#prints-total', `${value(metrics.prints)} activaciones de la función`);
     document.getElementById('empty-notice').hidden = metrics.visits !== 0;

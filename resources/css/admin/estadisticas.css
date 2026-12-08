@@ -75,6 +75,9 @@ select:focus,input:focus{border-color:var(--wine)}
 .chart-box.compact{height:235px}
 .chart-box.services{height:320px}
 .chart-box canvas{width:100%!important;height:100%!important}
+.donut-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;pointer-events:none}
+.donut-center strong{font:800 1.5rem Montserrat,Arial,sans-serif;letter-spacing:-.04em}
+.donut-center small{font-size:.69rem;color:var(--muted)}
 .insight-row{border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px 28px;padding-top:15px;margin-top:18px}
 .insight-row span,.panel-foot{font-size:.76rem;color:var(--muted)}
 .insight-row b,.panel-foot strong{color:var(--text)}
