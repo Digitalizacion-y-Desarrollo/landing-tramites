@@ -11,8 +11,8 @@
     <meta property="og:description" content="Conoce los trámites y servicios disponibles para connacionales en Nezahualcóyotl.">
     <title>Volver a Neza es volver a casa. | Atención a Connacionales</title>
     <link rel="icon" type="image/png" href="{{ asset('assets/connacionales/images/logo-sin-fondo.png') }}">
-    <link rel="stylesheet" href="{{ asset('assets/connacionales/css/landing.css') }}">
-    <script>window.connacionalesCatalog = {{ Illuminate\Support\Js::from($servicios->all()) }}; window.connacionalesCategories = {{ Illuminate\Support\Js::from($categorias) }};</script>
+    <link rel="stylesheet" href="{{ asset('assets/connacionales/css/landing.css') }}?v={{ filemtime(public_path('assets/connacionales/css/landing.css')) }}">
+    <script>window.connacionalesCatalog = {{ Illuminate\Support\Js::from($servicios->all()) }}; window.connacionalesCategories = {{ Illuminate\Support\Js::from($categorias->pluck('nombre', 'clave')) }};</script>
     <script src="{{ asset('assets/connacionales/js/vendor/gsap.min.js') }}" defer></script>
     <script src="{{ asset('assets/connacionales/js/vendor/ScrollTrigger.min.js') }}" defer></script>
     <script src="{{ asset('assets/connacionales/js/landing.js') }}?v={{ filemtime(public_path('assets/connacionales/js/landing.js')) }}" defer></script>
@@ -36,12 +36,16 @@
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <header class="site-header">
         <div class="container header-inner">
-            <a class="brand" href="#inicio" aria-label="Ventanilla de Atención a Connacionales, inicio">
+            <a class="brand" href="https://neza.gob.mx/" aria-label="Portal oficial del Ayuntamiento de Nezahualcóyotl">
                 <img class="brand-logo" src="{{ asset('assets/connacionales/images/logo-sin-fondo.png') }}" alt="Gobierno Municipal de Nezahualcóyotl" width="2046" height="1650">
                 <span class="brand-divider" aria-hidden="true"></span>
                 <span class="brand-office">Ventanilla de Atención<br>a Connacionales</span>
             </a>
-            <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+            <div class="header-actions">
+                <a class="portal-link" href="https://neza.gob.mx/" aria-label="Portal municipal">Portal<span class="portal-link-suffix"> municipal</span></a>
+                <button class="emergency-toggle" id="emergency-toggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="emergency-panel">Emergencias</button>
+                <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+            </div>
             <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
                 <a href="#inicio" aria-current="page">Inicio</a>
                 <a href="#tramites">Trámites y servicios</a>
@@ -76,10 +80,10 @@
                 <div class="section-heading centered"><p class="eyebrow">Un lugar para comenzar</p><h2 id="categories-title">¿En qué podemos ayudarte?</h2><p>Conoce los trámites y servicios que tenemos para ti.</p></div>
                 <div class="category-grid">
                     @foreach ($categorias as $clave => $categoria)
-                        @php($total = $servicios->where('categoria', $clave)->count())
-                        <article class="category-card category-{{ $clave }}" data-category-card="{{ $clave }}">
+                        @php($total = $totalesPorCategoria->get($clave, 0))
+                        <article @class(['category-card', 'category-'.$categoria['estilo'], 'selected' => $categoriaSeleccionada === $clave]) data-category-card="{{ $clave }}">
                             <div class="category-image"><img src="{{ asset('assets/connacionales/images/'.$categoria['imagen']) }}" alt="" width="560" height="360" loading="lazy"><span class="category-icon"><svg><use href="#icon-{{ $categoria['icono'] }}"/></svg></span></div>
-                            <div class="category-body"><span class="category-kicker">{{ $total }} {{ $total === 1 ? 'servicio disponible' : 'servicios disponibles' }}</span><h3>{{ $categoria['nombre'] }}</h3><p>{{ $categoria['descripcion'] }}</p><button class="category-action" type="button" data-select-category="{{ $clave }}" aria-label="Ver servicios de {{ $categoria['nombre'] }}">Ver servicios <svg><use href="#icon-arrow"/></svg></button></div>
+                            <div class="category-body"><span class="category-kicker">{{ $total }} {{ $total === 1 ? 'servicio disponible' : 'servicios disponibles' }}</span><h3>{{ $categoria['nombre'] }}</h3><p>{{ $categoria['descripcion'] }}</p><a class="category-action" href="{{ route('connacionales.index', ['categoria' => $clave], absolute: false) }}#tramites" data-select-category="{{ $clave }}" @if ($categoriaSeleccionada === $clave) aria-current="true" @endif aria-label="Ver servicios de {{ $categoria['nombre'] }}">Ver servicios <svg><use href="#icon-arrow"/></svg></a></div>
                         </article>
                     @endforeach
                 </div>
@@ -92,21 +96,22 @@
                 <div class="section-heading"><p class="eyebrow">Catálogo de atención</p><h2 id="catalog-title">Encuentra tu trámite<br><span>o servicio.</span></h2><p>Consulta la información proporcionada por las dependencias municipales.</p></div>
                 <div class="filter-panel">
                     <div class="search-field"><label for="catalog-search">¿Qué necesitas encontrar?</label><div class="search-input-wrap"><svg><use href="#icon-search"/></svg><input id="catalog-search" type="search" placeholder="Busca por nombre, homoclave o palabra clave" autocomplete="off"></div></div>
-                    <div class="filter-field"><label for="category-filter">Categoría</label><select id="category-filter"><option value="">Todas las categorías</option>@foreach ($categorias as $clave => $categoria)<option value="{{ $clave }}">{{ $categoria['nombre'] }}</option>@endforeach</select></div>
+                    <div class="filter-field"><label for="category-filter">Categoría</label><select id="category-filter"><option value="">Todas las categorías</option>@foreach ($categorias as $clave => $categoria)<option value="{{ $clave }}" @selected($categoriaSeleccionada === $clave)>{{ $categoria['nombre'] }}</option>@endforeach</select></div>
                     <div class="filter-field"><label for="dependency-filter">Dependencia</label><select id="dependency-filter"><option value="">Todas las dependencias</option>@foreach ($dependencias as $dependencia)<option value="{{ $dependencia }}">{{ $dependencia }}</option>@endforeach</select></div>
                     <button class="clear-filters" id="clear-filters" type="button">Limpiar filtros</button>
                 </div>
-                <div class="results-bar"><p id="results-count" role="status" aria-live="polite">{{ $servicios->count() }} trámites y servicios disponibles</p><div id="active-filters" class="active-filters" aria-label="Filtros activos"></div></div>
+                @php($totalVisible = $categoriaSeleccionada === null ? $servicios->count() : $totalesPorCategoria->get($categoriaSeleccionada, 0))
+                <div class="results-bar"><p id="results-count" role="status" aria-live="polite">{{ $totalVisible }} {{ $totalVisible === 1 ? 'trámite o servicio disponible' : 'trámites y servicios disponibles' }}</p><div id="active-filters" class="active-filters" aria-label="Filtros activos"></div></div>
                 <div class="service-grid" id="service-grid">
                     @foreach ($servicios as $servicio)
-                        <article class="service-card" data-service-id="{{ $servicio['id'] }}" data-category="{{ $servicio['categoria'] }}" data-dependency="{{ $servicio['dependencia'] }}">
+                        <article class="service-card" data-service-id="{{ $servicio['id'] }}" data-category="{{ $servicio['categoria'] }}" data-dependency="{{ $servicio['dependencia'] }}" @if ($categoriaSeleccionada !== null && $servicio['categoria'] !== $categoriaSeleccionada) hidden @endif>
                             <div class="service-topline"><span class="service-code">{{ $servicio['homoclave'] }}</span><span class="service-type">{{ $categorias[$servicio['categoria']]['nombre'] }}</span></div>
-                            <h3>{{ $servicio['nombre'] }}</h3><p class="service-dependency">{{ $servicio['dependencia'] }}</p><p class="service-description">{{ $servicio['descripcion'] }}</p>
+                            <h3>{{ $servicio['nombre'] }}</h3><p class="service-dependency">{{ $servicio['dependencia'] }}</p>@if ($servicio['motivo_inclusion'] !== null)<p class="service-description source-text">{{ $servicio['motivo_inclusion'] }}</p>@endif
                             <button class="service-action" type="button" data-open-service="{{ $servicio['id'] }}">Consultar información <svg><use href="#icon-arrow"/></svg></button>
                         </article>
                     @endforeach
                 </div>
-                <div class="empty-state" id="empty-state" hidden><svg><use href="#icon-search"/></svg><h3>No encontramos trámites o servicios que coincidan con tu búsqueda.</h3><p>Intenta con otra palabra o modifica los filtros.</p><button class="button button-primary" type="button" id="empty-reset">Restablecer filtros</button></div>
+                <div class="empty-state" id="empty-state" @if ($totalVisible !== 0) hidden @endif><svg><use href="#icon-search"/></svg><h3>No encontramos trámites o servicios que coincidan con tu búsqueda.</h3><p>Intenta con otra palabra o modifica los filtros.</p><button class="button button-primary" type="button" id="empty-reset">Restablecer filtros</button></div>
             </div>
         </section>
 
@@ -126,7 +131,55 @@
 
     <footer class="site-footer"><div class="footer-skyline" aria-hidden="true"></div><div class="container footer-inner"><div class="footer-identity"><span class="footer-logo-wrap"><img src="{{ asset('assets/connacionales/images/logo-sin-fondo.png') }}" alt="Gobierno Municipal de Nezahualcóyotl" width="2046" height="1650" loading="lazy"></span><span>Ciudad de todas y todos</span></div><p>Ventanilla de Atención a Connacionales<br>Juntos construimos un mejor Neza.</p><span>@GobNeza</span></div></footer>
 
-    <dialog class="service-dialog" id="service-dialog" aria-labelledby="dialog-title"><div class="dialog-shell"><div class="dialog-header"><div><span id="dialog-code" class="service-code"></span><h2 id="dialog-title"></h2><p id="dialog-meta"></p></div><button class="dialog-close" type="button" id="dialog-close" aria-label="Cerrar detalle"><svg><use href="#icon-close"/></svg></button></div><div class="dialog-content" id="dialog-content"></div><div class="dialog-actions"><button type="button" id="copy-service">Copiar información</button><button type="button" id="print-service">Imprimir información</button><button type="button" id="close-service">Cerrar detalle</button></div></div></dialog>
+    <dialog class="emergency-panel" id="emergency-panel" aria-labelledby="emergency-title">
+        <div class="emergency-panel-header">
+            <div>
+                <h2 id="emergency-title">Números de emergencia</h2>
+                <p>Directorio de atención ciudadana</p>
+                <p class="emergency-copy-status" id="emergency-copy-status" role="status"></p>
+            </div>
+            <form method="dialog">
+                <button class="dialog-close" type="submit" aria-label="Cerrar panel de emergencias" autofocus><svg aria-hidden="true"><use href="#icon-close"/></svg></button>
+            </form>
+        </div>
+        <div class="emergency-panel-content">
+            <ul class="emergency-list" role="list" aria-label="Número principal de emergencias en México">
+                @include('connacionales.partials.contacto-emergencia', ['contacto' => config('directorio-emergencias.principal'), 'principal' => true])
+            </ul>
+            <div class="emergency-levels">
+                @foreach (config('directorio-emergencias.niveles') as $nivel => $contactos)
+                    <details class="emergency-level">
+                        <summary>{{ $nivel }}</summary>
+                        <ul class="emergency-list" role="list">
+                            @foreach ($contactos as $contacto)
+                                @include('connacionales.partials.contacto-emergencia', ['contacto' => $contacto])
+                            @endforeach
+                        </ul>
+                    </details>
+                @endforeach
+            </div>
+        </div>
+    </dialog>
+
+    <dialog class="service-dialog" id="service-dialog" aria-labelledby="dialog-title">
+        <div class="dialog-shell">
+            <div class="dialog-header">
+                <div>
+                    <span id="dialog-code" class="service-code"></span>
+                    <h2 id="dialog-title"></h2>
+                    <p id="dialog-meta"></p>
+                    <button class="dialog-requirements-jump" id="dialog-requirements-jump" type="button" hidden>Ir a requisitos</button>
+                </div>
+                <button class="dialog-close" type="button" id="dialog-close" aria-label="Cerrar detalle"><svg><use href="#icon-close"/></svg></button>
+            </div>
+            <div class="dialog-content" id="dialog-content"></div>
+            <div class="dialog-actions">
+                <button type="button" id="copy-service">Copiar información</button>
+                <button type="button" id="print-service">Imprimir información</button>
+                <button type="button" id="close-service">Cerrar detalle</button>
+            </div>
+        </div>
+    </dialog>
     <div class="toast" id="action-toast" role="status" aria-live="polite"></div>
     <div class="print-sheet" id="print-sheet" aria-hidden="true"></div>
 </body>

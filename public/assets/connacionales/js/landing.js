@@ -6,20 +6,27 @@
     const search = document.querySelector('#catalog-search');
     const categoryFilter = document.querySelector('#category-filter');
     const dependencyFilter = document.querySelector('#dependency-filter');
+    const categoryOptions = [...categoryFilter.options];
+    const dependencyOptions = [...dependencyFilter.options];
     const cards = [...document.querySelectorAll('.service-card')];
     const resultsCount = document.querySelector('#results-count');
     const activeFilters = document.querySelector('#active-filters');
     const emptyState = document.querySelector('#empty-state');
     const dialog = document.querySelector('#service-dialog');
     const dialogContent = document.querySelector('#dialog-content');
+    const requirementsJump = document.querySelector('#dialog-requirements-jump');
     const toast = document.querySelector('#action-toast');
     const menuToggle = document.querySelector('.menu-toggle');
     const siteNav = document.querySelector('.site-nav');
+    const emergencyToggle = document.querySelector('#emergency-toggle');
+    const emergencyPanel = document.querySelector('#emergency-panel');
+    const emergencyCopyStatus = document.querySelector('#emergency-copy-status');
+    const categoryLinks = [...document.querySelectorAll('[data-select-category]')];
     let selectedService = null;
     let openingButton = null;
     let toastTimer;
 
-    const normalized = (value) => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es-MX');
+    const normalized = (value) => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es-MX').replace(/\s+/g, ' ');
     const element = (tag, className, text) => {
         const node = document.createElement(tag);
         if (className) node.className = className;
@@ -32,7 +39,23 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => toast.classList.remove('visible'), 3500);
     };
-    const getService = (id) => services.find((service) => service.id === id);
+    const servicesById = new Map(services.map((service) => [service.id, service]));
+    const searchById = new Map(services.map((service) => [service.id, normalized([
+        service.nombre,
+        service.homoclave,
+        service.dependencia,
+        service.dependencia.replace(/\s/g, ''),
+        service.motivo_inclusion,
+        service.requisitos_observaciones,
+    ].join(' '))]));
+    const getService = (id) => servicesById.get(id);
+
+    function updateCategoryUrl() {
+        const url = new URL(window.location.href);
+        if (categoryFilter.value) url.searchParams.set('categoria', categoryFilter.value);
+        else url.searchParams.delete('categoria');
+        window.history.replaceState(window.history.state, '', url);
+    }
 
     function updateFilters() {
         const query = normalized(search.value.trim());
@@ -43,7 +66,7 @@
         cards.forEach((card) => {
             const service = getService(card.dataset.serviceId);
             const matches = service
-                && (!query || normalized(JSON.stringify(service)).includes(query))
+                && (!query || searchById.get(service.id).includes(query))
                 && (!category || service.categoria === category)
                 && (!dependency || service.dependencia === dependency);
             card.hidden = !matches;
@@ -55,43 +78,105 @@
         activeFilters.replaceChildren();
         const labels = [
             query && `Búsqueda: ${search.value.trim()}`,
-            category && categories[category]?.nombre,
+            category && categories[category],
             dependency,
         ].filter(Boolean);
         labels.forEach((label) => activeFilters.append(element('span', 'filter-chip', label)));
-        document.querySelectorAll('[data-category-card]').forEach((card) => {
-            const selected = card.dataset.categoryCard === category;
-            card.classList.toggle('selected', selected);
-            card.querySelector('button').setAttribute('aria-pressed', String(selected));
+        categoryLinks.forEach((link) => {
+            const selected = link.dataset.selectCategory === category;
+            link.closest('[data-category-card]').classList.toggle('selected', selected);
+            if (selected) link.setAttribute('aria-current', 'true');
+            else link.removeAttribute('aria-current');
         });
+    }
+
+    function applyFacets(category = categoryFilter.value, dependency = dependencyFilter.value) {
+        const compatibleCategories = new Set(services
+            .filter(service => service.dependencia === dependency)
+            .map(service => service.categoria));
+        const compatibleDependencies = new Set(services
+            .filter(service => service.categoria === category)
+            .map(service => service.dependencia));
+
+        categoryFilter.replaceChildren(...categoryOptions.filter(option =>
+            !option.value || !dependency || compatibleCategories.has(option.value),
+        ));
+        dependencyFilter.replaceChildren(...dependencyOptions.filter(option =>
+            !option.value || !category || compatibleDependencies.has(option.value),
+        ));
+        categoryFilter.value = category;
+        dependencyFilter.value = dependency;
+        updateFilters();
+        updateCategoryUrl();
     }
 
     function resetFilters() {
         search.value = '';
-        categoryFilter.value = '';
-        dependencyFilter.value = '';
-        updateFilters();
+        applyFacets('', '');
         search.focus();
     }
 
-    function addTextSection(title, content, type = 'p') {
-        const section = element('section', 'detail-section');
-        section.append(element('h3', '', title));
-        if (type === 'p') {
-            section.append(element('p', '', content));
-        } else {
-            const list = element(type, 'detail-list');
-            content.forEach((item) => {
-                const li = element('li');
-                li.append(element('span', '', typeof item === 'string' ? item : item.texto));
-                if (item.subitems?.length) {
-                    const sublist = element('ul', 'detail-sublist');
-                    item.subitems.forEach((subitem) => sublist.append(element('li', '', subitem)));
-                    li.append(sublist);
-                }
-                list.append(li);
-            });
-            section.append(list);
+    function requirementBlocks(source) {
+        const blocks = [];
+        let previous = null;
+
+        for (const rawLine of source.split(/\r\n?|\n/)) {
+            const line = rawLine.trim();
+            if (!line) {
+                previous = null;
+                continue;
+            }
+
+            const marker = line.match(/^((?:\d+[.)](?:-)?(?!\d)|\d+(?=\s+\p{L})|[IVXLCDM]+\.(?:-)?(?!\p{L})|[a-zñ][.)]|[•●▪*]|[-–](?=\s)))\s*(.+)$/iu);
+            if (marker) {
+                const [, label, text] = marker;
+                const continuation = /^[a-zñ][.)]$/iu.test(label);
+                blocks.push({ type: 'item', label, text, continuation });
+            } else if (previous && previous.type !== 'heading'
+                && !/[.!?:;]$/.test(previous.text)
+                && (/^[\p{Ll}(]/u.test(line) || /\b(?:a|de|del|en|la|las|los|o|para|por|y)$/iu.test(previous.text))) {
+                previous.text += ` ${line}`;
+                continue;
+            } else {
+                const isHeading = line.length <= 95
+                    && /^\p{Lu}/u.test(line)
+                    && (line.endsWith(':') || line === line.toLocaleUpperCase('es-MX'));
+                blocks.push({ type: isHeading ? 'heading' : 'paragraph', text: line });
+            }
+            previous = blocks.at(-1);
+        }
+
+        return blocks;
+    }
+
+    function addRequirements(source) {
+        if (!source) return;
+
+        const section = element('section', 'detail-section detail-source detail-requirements');
+        const heading = element('h3', '', 'Requisitos y observaciones');
+        heading.tabIndex = -1;
+        section.append(heading);
+
+        let list = null;
+        let numbered = false;
+        for (const block of requirementBlocks(source)) {
+            if (block.type !== 'item') {
+                const isHeading = block.type === 'heading';
+                section.append(element(isHeading ? 'h4' : 'p', isHeading ? 'detail-subheading' : 'detail-paragraph', block.text));
+                list = null;
+                numbered = false;
+                continue;
+            }
+
+            if (!list) {
+                list = element('ul', 'detail-requirements-list');
+                list.setAttribute('role', 'list');
+                section.append(list);
+            }
+            if (/^\d/.test(block.label)) numbered = true;
+            const item = element('li', numbered && block.continuation ? 'detail-inciso' : '');
+            item.append(element('span', 'detail-marker', block.label), element('span', '', block.text));
+            list.append(item);
         }
         dialogContent.append(section);
     }
@@ -103,59 +188,38 @@
         openingButton = button;
         document.querySelector('#dialog-code').textContent = service.homoclave;
         document.querySelector('#dialog-title').textContent = service.nombre;
-        document.querySelector('#dialog-meta').textContent = `${service.dependencia} · ${categories[service.categoria]?.nombre || ''}`;
+        document.querySelector('#dialog-meta').textContent = `${service.dependencia} · ${categories[service.categoria] || ''}`;
         dialogContent.replaceChildren();
-        addTextSection('¿En qué podemos ayudarte?', service.descripcion);
-        if (service.requisitos.length) addTextSection('Requisitos', service.requisitos, 'ol');
-        if (service.requisitos_condicionales.length) addTextSection('Requisitos adicionales, según aplique', service.requisitos_condicionales, 'ul');
-        if (service.observaciones.length) {
-            const section = element('section', 'detail-section');
-            section.append(element('h3', '', 'Observaciones importantes'));
-            service.observaciones.forEach((observation) => {
-                const block = element('div', 'detail-note');
-                block.append(element('h4', '', observation.titulo));
-                block.append(element('p', '', observation.descripcion));
-                if (observation.items?.length) {
-                    const list = element('ul', 'detail-sublist');
-                    observation.items.forEach((item) => list.append(element('li', '', item)));
-                    block.append(list);
-                }
-                section.append(block);
-            });
-            dialogContent.append(section);
+        if (service.motivo_inclusion !== null) {
+            const purpose = element('section', 'detail-section detail-purpose');
+            purpose.append(element('h3', '', 'Motivo de inclusión'), element('p', 'source-text', service.motivo_inclusion));
+            dialogContent.append(purpose);
         }
-        if (service.modalidades_atencion.length) {
-            const section = element('section', 'detail-section');
-            section.append(element('h3', '', 'Modalidades de atención'));
-            const grid = element('div', 'modality-grid');
-            service.modalidades_atencion.forEach((modality) => {
-                const card = element('div', 'modality-card');
-                card.append(element('h4', '', modality.nombre), element('p', '', modality.descripcion));
-                grid.append(card);
-            });
-            section.append(grid);
-            dialogContent.append(section);
-        }
-        if (service.correo || service.telefono) {
+        const requirements = service.requisitos_observaciones;
+        addRequirements(requirements);
+        requirementsJump.hidden = !requirements || requirements.length < 700;
+        const contact = service.contacto;
+        if (contact?.correo || contact?.telefono) {
             const section = element('section', 'detail-section');
             section.append(element('h3', '', 'Información de contacto'));
-            if (service.correo) {
+            if (contact.correo) {
                 const p = element('p');
-                const link = element('a', '', service.correo);
-                link.href = `mailto:${service.correo}`;
+                const link = element('a', '', contact.correo);
+                link.href = `mailto:${contact.correo}`;
                 p.append('Correo: ', link);
                 section.append(p);
             }
-            if (service.telefono) {
+            if (contact.telefono) {
                 const p = element('p');
-                const link = element('a', '', service.telefono);
-                link.href = `tel:${service.telefono}`;
-                p.append('Teléfono: ', link, service.extension ? ` · Extensión ${service.extension}` : '');
+                const link = element('a', '', contact.telefono);
+                link.href = `tel:${contact.telefono}`;
+                p.append('Teléfono: ', link, contact.extension ? ` · Extensión ${contact.extension}` : '');
                 section.append(p);
             }
             dialogContent.append(section);
         }
         dialog.showModal();
+        dialogContent.scrollTop = 0;
         window.connacionalesAnalytics?.track('tramite_view', service.id);
         document.querySelector('#dialog-close').focus();
     }
@@ -169,52 +233,44 @@
             service.nombre,
             `Homoclave: ${service.homoclave}`,
             `Dependencia: ${service.dependencia}`,
-            `Categoría: ${categories[service.categoria]?.nombre || ''}`,
-            '',
-            '¿En qué podemos ayudarte?',
-            service.descripcion,
+            `Categoría: ${categories[service.categoria] || ''}`,
         ];
-        if (service.requisitos.length) {
-            lines.push('', 'Requisitos');
-            service.requisitos.forEach((item, index) => {
-                lines.push(`${index + 1}. ${item.texto}`);
-                item.subitems?.forEach((subitem) => lines.push(`   - ${subitem}`));
-            });
-        }
-        if (service.requisitos_condicionales.length) {
-            lines.push('', 'Requisitos adicionales, según aplique');
-            service.requisitos_condicionales.forEach((item) => lines.push(`- ${item}`));
-        }
-        if (service.observaciones.length) {
-            lines.push('', 'Observaciones importantes');
-            service.observaciones.forEach((item) => {
-                lines.push(item.titulo, item.descripcion);
-                item.items?.forEach((entry) => lines.push(`- ${entry}`));
-            });
-        }
-        if (service.modalidades_atencion.length) {
-            lines.push('', 'Modalidades de atención');
-            service.modalidades_atencion.forEach((item) => lines.push(item.nombre, item.descripcion));
-        }
-        if (service.correo) lines.push('', `Correo: ${service.correo}`);
-        if (service.telefono) lines.push(`Teléfono: ${service.telefono}${service.extension ? `, extensión ${service.extension}` : ''}`);
+        if (service.motivo_inclusion !== null) lines.push('', 'Motivo de inclusión', service.motivo_inclusion);
+        if (service.requisitos_observaciones !== null) lines.push('', 'Requisitos y observaciones', service.requisitos_observaciones);
+        const contact = service.contacto;
+        if (contact?.correo) lines.push('', `Correo: ${contact.correo}`);
+        if (contact?.telefono) lines.push(`Teléfono: ${contact.telefono}${contact.extension ? `, extensión ${contact.extension}` : ''}`);
         return lines.join('\n');
     }
 
     search.addEventListener('input', updateFilters);
-    categoryFilter.addEventListener('change', updateFilters);
-    dependencyFilter.addEventListener('change', updateFilters);
+    categoryFilter.addEventListener('change', () => {
+        const category = categoryFilter.value;
+        if (category) search.value = '';
+        applyFacets(category, category ? '' : dependencyFilter.value);
+    });
+    dependencyFilter.addEventListener('change', () => {
+        const dependency = dependencyFilter.value;
+        if (dependency) search.value = '';
+        applyFacets(dependency ? '' : categoryFilter.value, dependency);
+    });
     document.querySelector('#clear-filters').addEventListener('click', resetFilters);
     document.querySelector('#empty-reset').addEventListener('click', resetFilters);
-    document.querySelectorAll('[data-select-category]').forEach((button) => button.addEventListener('click', () => {
-        categoryFilter.value = button.dataset.selectCategory;
+    categoryLinks.forEach((link) => link.addEventListener('click', (event) => {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
         search.value = '';
-        dependencyFilter.value = '';
-        updateFilters();
+        applyFacets(link.dataset.selectCategory, '');
         document.querySelector('#tramites').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     }));
     document.querySelectorAll('[data-open-service]').forEach((button) => button.addEventListener('click', () => showDetail(button.dataset.openService, button)));
     document.querySelector('#dialog-close').addEventListener('click', closeDetail);
+    requirementsJump.addEventListener('click', () => {
+        const heading = dialogContent.querySelector('.detail-requirements h3');
+        if (!heading) return;
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    });
     document.querySelector('#close-service').addEventListener('click', closeDetail);
     dialog.addEventListener('click', (event) => {
         if (event.target === dialog) closeDetail();
@@ -247,6 +303,32 @@
         const isOpen = siteNav.classList.toggle('open');
         menuToggle.setAttribute('aria-expanded', String(isOpen));
         menuToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+    });
+    emergencyToggle.addEventListener('click', () => {
+        if (siteNav.classList.contains('open')) menuToggle.click();
+        emergencyPanel.showModal();
+        emergencyToggle.setAttribute('aria-expanded', 'true');
+    });
+    emergencyPanel.addEventListener('close', () => {
+        emergencyToggle.setAttribute('aria-expanded', 'false');
+        emergencyCopyStatus.textContent = '';
+        emergencyToggle.focus({ preventScroll: true });
+    });
+    emergencyPanel.addEventListener('click', (event) => {
+        if (event.target !== emergencyPanel) return;
+        const bounds = emergencyPanel.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right) emergencyPanel.close();
+    });
+    emergencyPanel.querySelectorAll('[data-copy-phone]').forEach((button) => {
+        button.addEventListener('click', async () => {
+            const number = button.dataset.copyPhone;
+            try {
+                await navigator.clipboard.writeText(number);
+                emergencyCopyStatus.textContent = `Número copiado: ${number}.`;
+            } catch {
+                emergencyCopyStatus.textContent = 'No se pudo copiar el número. Puedes seleccionarlo o tocarlo para llamar.';
+            }
+        });
     });
     const navLinks = [...siteNav.querySelectorAll('a')];
     const navIndicator = siteNav.querySelector('.nav-indicator');
@@ -317,5 +399,5 @@
     window.addEventListener('load', () => setActiveLink(activeLinkAtScroll(), false), { once: true });
     document.fonts?.ready.then(() => moveIndicator(activeLink, false));
     setActiveLink(activeLinkAtScroll(), false);
-    updateFilters();
+    applyFacets();
 })();

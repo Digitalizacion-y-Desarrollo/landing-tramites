@@ -1,0 +1,64 @@
+{
+    "familia": {
+        "nombre": "Mi familia y mis proyectos",
+        "descripcion": "Consulta trámites de vivienda, predial, agua y documentos familiares.",
+        "homoclaves": [
+            "SHA/02/2026",
+            "TES/01/2026",
+            "TES/02/2026",
+            "TES/03/2026",
+            "TES/05/2026",
+            "TES/06/2026",
+            "TES/08/2026",
+            "TES/09/2026",
+            "TES/10/2026",
+            "TES/12/2026",
+            "ODAPAS/05/2026",
+            "ODAPAS/06/2026",
+            "ODAPAS/08/2026",
+            "ODAPAS/18/2026",
+            "ODAPAS/19/2027",
+            "ODAPAS/20/2028",
+            "DDU/05/2026",
+            "DDU/20/2026",
+            "DDU/21/2026"
+        ]
+    },
+    "emprendimiento": {
+        "nombre": "Mi proyecto en Neza",
+        "descripcion": "Consulta trámites de identidad, documentación, pasaportes y actividades económicas.",
+        "homoclaves": [
+            "SHA/06/2026",
+            "SHA/07/2026",
+            "SHA/09/2026",
+            "SHA/10/2026",
+            "SHA/15/2026",
+            "SHA/16/2026",
+            "SHA/19/2026",
+            "SHA/23/2026",
+            "SHA/25/2026",
+            "SHA/26/2026",
+            "SHA/27/2026",
+            "SHA/28/2026",
+            "SHA/31/2026",
+            "SHA/33/2026",
+            "DFEYT/31/2026",
+            "DFEYT/32/2026",
+            "CPC/01/2026",
+            "CPC/05/2026",
+            "DMA/21/2026",
+            "DMV/14/2026"
+        ]
+    },
+    "derechos-humanos": {
+        "homoclaves": [
+            "DMDH/01/2026",
+            "DMDH/02/2026"
+        ]
+    },
+    "juridico": {
+        "homoclaves": [
+            "CJ/01/2026"
+        ]
+    }
+}

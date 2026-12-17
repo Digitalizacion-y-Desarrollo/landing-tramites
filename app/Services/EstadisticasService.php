@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\AnalyticsEvent;
+use App\Models\Tramite;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -156,13 +157,12 @@ class EstadisticasService
             ->selectRaw("COUNT(DISTINCT CASE WHEN event_type = 'tramite_view' THEN session_id END) as view_sessions")
             ->selectRaw("COUNT(DISTINCT CASE WHEN event_type IN ('tramite_copy', 'tramite_print') THEN session_id END) as action_sessions")
             ->groupBy('tramite_id')->get()->keyBy('tramite_id');
-        $catalog = require resource_path('data/connacionales.php');
-        $tramites = collect($catalog['servicios'])->where('activo', true)->map(function (array $item) use ($counts, $funnel): array {
-            $count = $counts[$item['id']] ?? null;
+        $tramites = Tramite::query()->disponibles()->get()->map(function (Tramite $item) use ($counts, $funnel): array {
+            $count = $counts[$item->identificador] ?? null;
             $sessions = (int) ($count?->view_sessions ?? 0);
 
             return [
-                'id' => $item['id'], 'name' => $item['nombre'], 'code' => $item['homoclave'], 'department' => $item['dependencia'],
+                'id' => $item->identificador, 'name' => $item->nombre, 'code' => $item->homoclave, 'department' => $item->dependencia,
                 'views' => (int) ($count?->views ?? 0), 'view_sessions' => $sessions,
                 'copies' => (int) ($count?->copies ?? 0), 'prints' => (int) ($count?->prints ?? 0),
                 'consultation_rate' => $funnel[0] ? round($sessions / $funnel[0] * 100, 1) : null,

@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Tramite;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -43,10 +44,7 @@ class AnalyticsEventRequest extends FormRequest
             }
 
             $isTramiteEvent = str_starts_with($this->string('event_type')->toString(), 'tramite_');
-            $catalogo = require resource_path('data/connacionales.php');
-            $validIds = collect($catalogo['servicios'])->where('activo', true)->pluck('id');
-
-            if ($isTramiteEvent && ! $validIds->contains($this->input('tramite_id'))) {
+            if ($isTramiteEvent && ! Tramite::query()->disponibles()->where('identificador', $this->input('tramite_id'))->exists()) {
                 $validator->errors()->add('tramite_id', 'El trámite indicado no existe.');
             }
 

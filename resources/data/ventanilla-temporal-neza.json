@@ -1,0 +1,384 @@
+{
+    "archivo": "Propuesta Ventanilla Temporal Neza.xlsx",
+    "sha256": "5b5ae68bee29250dd1ff8cc881bc52d78dec559e8e5e90c3c413157bff10b0f1",
+    "tramites": [
+        {
+            "hoja": "Mi casa",
+            "fila": 2,
+            "homoclave": "TES/01/2026",
+            "dependencia": "T e s o r e r i a",
+            "nombre": "Certificación de no adeudo del impuesto predial y cetificado de pago por aportación de mejoras",
+            "motivo_inclusion": "Para consultar adeudos y pagos relacionados con el impuesto predial y aportación de mejoras.",
+            "requisitos_observaciones": "1.- Llenar debidamente la solicitud misma que se proporciona en la Jefatura de departamento de Ingresos Diversos en el interior de palacio municipal\n2.- Documento con el que acredite la propiedad de manera fehaciente como: Escritura pública otorgada ante Notario Público o resolución de Autoridad Judicial o Administrativa. Los documentos deberán presentarse en original para cotejo y verificación de autenticidad además de las copias correspondiente. \n3.- identificación oficial propietario INE, IFE, CEDULA PROFESIONAL Y/O PASAPORTE TODOS VIGENTES. \nSi quien ingresa el Trámite es una persona autorizada deberá acreditarlo con: Poder Notarial vigente o Carta poder;  donde se pueda determinar tipo de trámite, inmueble, poderdante, apoderado, testigos.  Anexando copia del INE de quienes intervienen. \nPara carta poder presentar identificaciones originales para cotejo. En caso de no presentar originales de  Identificación podrá presentar copia certificada por Notario. (se integra carta en original al expediente)\n4.- Certificado de Clave y Valor Catastral del año fiscal corriente Junto con documento que contenga los valores catastrales históricos del bien inmueble  debidamente sellados expedidos por la autoridad catastral municipal\n5.- Recibos o facturas de pago del Impuesto Predial del ejercicio fiscal en curso así como los últimos cinco años inmediatos anteriores.\n\nEn caso de Aplicar y tratándose de documentos públicos procedente del extranjero deberán estar debidamente legalizados por autoridades diplomáticas o consulares"
+        },
+        {
+            "hoja": "Mi casa",
+            "fila": 3,
+            "homoclave": "TES/02/2026",
+            "dependencia": "T e s o r e r i a",
+            "nombre": "Certificado de plano manzanero",
+            "motivo_inclusion": "Para identificar el predio mediante información de plano manzanero.",
+            "requisitos_observaciones": "Solicitud debidamente requisitada (se proporciona en ventanilla de la Subdirección de Catastro).\nDocumento que acredite la propiedad o legas posesión, que podrá consistir en: escrituras, contratos por: compra-venta, cesión, donación, (estos últimos tres con antecedentes de escritura). Sentencias judiciales ejecutoriadas sobre: Usucapión, sucesorios, otorgamiento y firma de escritura, adjudicación por remate judicial, etc.\nRecibo de pago de impuesto predial al corriente\n1.\tIdentificación oficial de propietario y/o poseedor.\nNota: para el supuesto de que el trámite sea apoderado legal deberá acreditarlo anexando copias del poder notarial vigente. Para el caso de ser sólo autorizado para realizar el trámite deberá anexar original de carta poder debidamente requisitada con anexo de copias identificaciones oficiales de las personas que intervengan en esta. \nLos documentos a excepción de la carta poder, se entregarán en copia perfectamente legible y completas, mostrando para su cotejo el original o copias certificadas de estos. Nota si quien realizara el trámite es personal autorizado por la notaría pública deberá acreditarlo con carta de autorización del notario mandante, así como entregar la totalidad de la documentación certificada o  cotejados ante su notario o fedatario público.     "
+        },
+        {
+            "hoja": "Mi casa",
+            "fila": 4,
+            "homoclave": "TES/03/2026",
+            "dependencia": "T e s o r e r i a",
+            "nombre": "Certificación de clave y valor catastral.",
+            "motivo_inclusion": "Para obtener información sobre la clave y el valor catastral.",
+            "requisitos_observaciones": "1.- Solicitud debidamente requisitada (se proporciona en ventanilla de la subdirección de catastro)\n2.- Documentación que acredite la propiedad o legal posesión, que podrá consistir en: escrituras, contratos por compra-venta, cesión, donación (estos últimos tres con antecedente de escritura). Sentencias judiciales ejecutoriadas sobre usucapión, sucesorios, otorgamiento y firma de escritura adjudicación por remate judicial, etc.\n3.-Recibo de pago impuesto predial al corriente\n4.- Identificación oficial de propietario y/o poseedor. Nota: Para el supuesto de que el tramitante sea apoderado legal deberá acreditarlo anexando copias del poder notarial vigente. Para el caso de ser solo autorizado para realizar el trámite deberá anexar original de carta poder debidamente requisitada con anexo de copias de identificaciones oficiales de las personas que intervengan en esta.\n5.- Los documentos a excepción de la carta poder se entregaran en copia perfectamente legible y completas, mostrando para su cotejo el original o copias certificadas de estos. Nota: Si quien realizara el trámite es personal autorizado por la notaria publica deberá acreditarlo con carta de autorización del notario mandante, así como entregar la totalidad de la documentación certificada o cotejados ante su notario o fedatario publico"
+        },
+        {
+            "hoja": "Mi casa",
+            "fila": 5,
+            "homoclave": "TES/05/2026",
+            "dependencia": "T e s o r e r i a",
+            "nombre": "Cobro de Impuesto predial.",
+            "motivo_inclusion": "Para facilitar el pago del impuesto predial.",
+            "requisitos_observaciones": "1. Ultimo comprobante de pago de impuesto predial.\n2. Identificación oficial vigente del propietario o poseedor del inmueble."
+        },
+        {
+            "hoja": "Mi casa",
+            "fila": 6,
+            "homoclave": "TES/06/2026",
+            "dependencia": "T e s o r e r i a",
+            "nombre": "Constancia de Identificación Catastral",
+            "motivo_inclusion": "Para obtener una constancia de identificación catastral.",
+            "requisitos_observaciones": "1.-Solicitud debidamente requisitada (se proporciona en ventanilla de la Subdirección de Catastro).\n2.-Documento que acredite la propiedad o legas posesión, que podrá consistir en: escrituras, contratos por: compra-venta, cesión, donación, (estos últimos tres con antecedentes de escritura). Sentencias judiciales ejecutoriadas sobre: Usucapión, sucesorios, otorgamiento y firma de escritura, adjudicación por remate judicial, etc.\n3.-Recibo de pago de impuesto predial al corriente\n4.-Identificación oficial de propietario y/o poseedor.\nNota: para el supuesto de que el trámite sea apoderado legal deberá acreditarlo anexando copias del poder notarial vigente. Para el caso de ser sólo autorizado para realizar el trámite deberá anexar original de carta poder debidamente requisitada con anexo de copias identificaciones oficiales de las personas que intervengan en esta. \nLos documentos a excepción de la carta poder, se entregarán en copia perfectamente legible y completas, mostrando para su cotejo el original o copias certificadas de estos. Nota si quien realizara el trámite es personal autorizado por la notaría pública deberá acreditarlo con carta de autorización del notario mandante, así como entregar la totalidad de la documentación certificada o  cotejados ante su notario o fedatario público.     "
+        },
+        {
+            "hoja": "Mi casa",
+            "fila": 7,
+            "homoclave": "TES/08/2026",
+            "dependencia": "T e s o r e r i a",
+            "nombre": "Correción de nombre en el padron de contribuyentes del Impuesto Predial",
+            "motivo_inclusion": "Para solicitar la corrección de datos en el padrón de contribuyentes del predial.",
+            "requisitos_observaciones": "1.- Llenar debidamente la solicitud misma que se proporciona en la Jefatura de Departamento de Ingresos Diversos en el interior de palacio municipal\n2.- Documento con el que acredite la propiedad de manera fehaciente como: Escritura pública otorgada ante Notario Público o resolución de Autoridad Judicial o Administrativa. Los documentos deberán presentarse en original para cotejo y verificación de autenticidad, además de las copias correspondiente. \nEn el caso de no presentar originales deberá exhibir copias certificadas por Notario Público  o la Autoridad Competente con las siguientes características mínimas; firmadas (no faximil), selladas, numeradas,  texto que especifique el tipo de documento de que se trata y  numero de fojas. \nEn caso de documentos no relacionados con bienes inmuebles acreditar ser titular del mismo.\n3.- Identificación oficial propietario: INE, IFE, CEDULA PROFESIONAL Y/O PASAPORTE VIGENTES. \nSi quien ingresa el Trámite es una persona autorizada deberá acreditarlo con: Poder Notarial vigente o Carta poder; donde se pueda determinar tipo de trámite, inmueble, poderdante, apoderado, testigos.  Anexando copias de quienes intervienen. \nPara carta poder presentar identificaciones originales para cotejo. En caso de no presentar originales de  Identificación podrá presentar copia certificada por Notario (se integra carta en original al expediente)\n4- Declaración para el pago de impuesto sobre translación de dominio y otras operaciones con  bienes inmuebles y su recibo de pago  correspondiente,  ambos certificados, (Documento  que respaldara la fe de erratas en el nombre)\nDebidamente certificado por la tesorería municipal.\n6.- Documento original recibo o factura donde se realizara la corrección.\nNota; Tratándose  de documentos  públicos  procedentes del extranjero deberán estar debidamente legalizados  por las autoridades diplomáticas o consulares."
+        },
+        {
+            "hoja": "Mi casa",
+            "fila": 8,
+            "homoclave": "TES/09/2026",
+            "dependencia": "T e s o r e r i a",
+            "nombre": "Declaracion complementaria y/o certificacion de la declaración por adquisición de inmuebles y otras operaciones Traslativas de dominio de inmuebles",
+            "motivo_inclusion": "Para orientar sobre declaraciones y certificaciones relacionadas con adquisición de inmuebles.",
+            "requisitos_observaciones": "1.- Formato de declaración para el pago de Impuesto sobre Adquisición de Inmuebles y otras Operaciones Traslativas de dominio de inmuebles. (Puede ser la forma oficial autorizada o formato libre).\n2. Copia certificada del documento que acredite la propiedad (escritura pública y/o resolución o sentencia judicial o administrativa) expedida por la notaria o autoridad que dio fé del acto adquisitivo de dominio.\n3.-Declaración de impuesto sobre adquisición de inmuebles y otras operaciones traslativas de dominio de inmuebles y comprobante de pago.\n4. ultimo comprobante de pago de impuesto predial.\n5.- Identificación oficial vigente con fotografía del titular IFE, INE, pasaporte o cedula profesional) vigente; cuando no se gestione a nombre propio deberá traer poder notarial. (Anexar copia legible del INE del notario y gestor)\n6.- Curp del titular.  \n7. Observaciones \nA) Para Corrección de clave catastral o domicilio se requiere- Certificado de clave y valor catastral.\nB) para Corrección de Nombre se requiere Testimonial Notarial.  "
+        },
+        {
+            "hoja": "Mi casa",
+            "fila": 9,
+            "homoclave": "TES/10/2026",
+            "dependencia": "T e s o r e r i a",
+            "nombre": "Expedición de copias certificadas de documentos a resguardo de la Tesorería Municipal.",
+            "motivo_inclusion": "Para solicitar copias certificadas de documentos que resguarda Tesorería.",
+            "requisitos_observaciones": "1.- Llenar debidamente la solicitud misma que se proporciona en la Jefatura de departamento de Ingresos Diversos en el interior de palacio municipal\n2.- Documento con el que acredite la propiedad de manera fehaciente como: Escritura pública otorgada ante Notario Público o resolución de Autoridad Judicial o Administrativa. Los documentos deberán presentarse en original para cotejo y verificación de autenticidad además de las copias correspondiente. \nEn caso de documentos no relacionados con bienes inmuebles, acreditar ser titular del mismo.\n3.- identificación oficial del propietario INE, IFE, CEDULA PROFESIONAL Y/O PASAPORTE TODOS VIGENTES.\n \nSi quien ingresa el Trámite es una persona autorizada deberá acreditarlo con: Poder Notarial vigente o Carta poder;  donde se pueda determinar tipo de trámite, inmueble, poderdante, apoderado, testigos.  Anexando copias de quienes intervienen. \n\nPara carta poder presentar identificaciones originales para cotejo. En caso de no presentar originales de  Identificación podrá presentar copia certificada por Notario. (se integra carta en original al expediente)\n4.- Último recibo o factura de pago por concepto de impuesto predial "
+        },
+        {
+            "hoja": "Mi casa",
+            "fila": 10,
+            "homoclave": "TES/12/2026",
+            "dependencia": "T e s o r e r i a",
+            "nombre": "Recepción de la Declaracion y pago de impuesto sobre la Adquisición de Inmuebles y otras operaciones traslativas de dominio de inmuebles",
+            "motivo_inclusion": "Para facilitar el pago del impuesto",
+            "requisitos_observaciones": "1. Formato de declaración para el pago de Impuesto Sobre la Adquisición de Inmuebles y otras Operaciones Traslativas de Dominio de Inmuebles (Puede ser la forma oficial autorizada o formato libre).\n2. Copia certificada del documento que acredite la propiedad (escritura pública y/o resolución o sentencia judicial o administrativa) expedida por la notaria o autoridad que dio fé del acto adquisitivo de dominio.\n3. Certificado de clave y valor catastral del año en curso. \n4. Certificado de no adeudo del impuesto predial del año en curso. \n5. Certificado de no adeudo de aportaciones de mejoras del año en curso.\n6. Certificado de no adeudo de agua del año en curso.\n7. Comprobante de pago de predio y agua del periodo en curso. \n8. Identificación oficial vigente con fotografía del nuevo titular (IFE, INE, Pasaporte y/o Cédula Profesional); cuando no se gestione a nombre propio deberá traer carta poder notarial. Tratándose de documentos públicos procedentes del extranjero deberán estar debidamente legalizados por las autoridades diplomáticas o consulares.\n9. Formato Nuevo actualizado del CURP del nuevo titular.\n10. Si el nombre del titular anterior no coincide con el registrado en el padrón de contribuyentes de la tesorería municipal y el descrito en la escritura pública y/o  resolución o sentencia judicial o administrativa,  deberá presentar la declaración y comprobante de Pago del impuesto sobre adquisición de inmuebles, para su revisión y efectos procedentes."
+        },
+        {
+            "hoja": "Mi casa",
+            "fila": 11,
+            "homoclave": "ODAPAS/05/2026",
+            "dependencia": "O D A P A S",
+            "nombre": "Certificado de no adeudo en derechos por suministro de agua potable",
+            "motivo_inclusion": "Para conocer si existen adeudos por el servicio de agua potable.",
+            "requisitos_observaciones": "1.\tEscrito de solicitud original debidamente requisitado (Formato DF1) Se proporciona en ventanilla 6\n2.\tEscrito de solicitud de verificación (Formato DF2) Se proporciona en ventanilla 6\n3.\tComprobantes de pago de Derechos por suministro de agua potable de cinco años anteriores y el año actual.\n4.\tRecibo de pago del impuesto predial del año actual.\n5.\tIdentificación oficial vigente del titular y/o propietario.\n6.\tDocumento con el que acredite la propiedad del inmueble\n7.\tPara el supuesto de que una tercera persona esté interesada en solicitar el trámite, es necesario que presente poder notarial o carta poder reciente acompañada I copia legible la identificación oficial de quien otorga el poder, quien lo recibe, así como de los 2 testigos. "
+        },
+        {
+            "hoja": "Mi casa",
+            "fila": 12,
+            "homoclave": "ODAPAS/06/2026",
+            "dependencia": "O D A P A S",
+            "nombre": "Corrección o rectificación de datos aportados por el contribuyente. (fe de erratas).",
+            "motivo_inclusion": "Para solicitar corrección o rectificación de datos de la cuenta.",
+            "requisitos_observaciones": "1.\tEscrito de solicitud original debidamente requisitado (Formato CR1)\n2.\tRecibos de pago de derechos por suministro de agua potable en donde se requiera la corrección.\n3.\tComprobante de pago del impuesto predial (con el cambio realizado)\n4.\tEn caso de que la corrección sea por DIRECCIÓN será necesario presentar el certificado de clave y valor catastral emitido en el año actual\n5.\tIdentificación oficial vigente del propietario\n6.\tDocumento con el que acredite la propiedad inscrita en el Instituto de la Función Registral (contrato de compraventa, escrituras, juicio de usucapión, entre otros\n7.\tEn caso de la corrección sea por NOMBRE, será necesario presentar el pago y formato de traslado de dominio emitido por la Tesorería Municipal\n8.\tPara el supuesto de que una tercera persona esté interesada en solicitar el trámite, es necesario que los siguientes requisitos:\n•\tPoder notarial o carta poder original\n•\tIdentificación oficial vigente de quien otorga el poder\n•\tIdentificación oficial vigente de quien recibe el poder\n•\tIdentificación oficial vigente de los 2 testigos"
+        },
+        {
+            "hoja": "Mi casa",
+            "fila": 13,
+            "homoclave": "ODAPAS/08/2026",
+            "dependencia": "O D A P A S",
+            "nombre": "Pago de los Derecho por servicios de Suministro de Agua Potable y Alcantarillado.",
+            "motivo_inclusion": "Para facilitar el pago de derechos por suministro de agua y alcantarillado.",
+            "requisitos_observaciones": "1.\tIdentificación Oficial vigente del titular o poseedor.\n2.\tUltimo recibo de pago de agua\n3.\tEn caso de que no acredite ser titular o poseedor, deberá presentar el documento con el que acredite la propiedad\n4.\tPara el supuesto de que una tercera persona esté interesada en solicitar el trámite, es necesario que presente poder notarial o carta poder acompañada de I copia legible de la identificación oficial de quien otorga el poder, quien lo recibe, así como de los 2 testigos."
+        },
+        {
+            "hoja": "Mi casa",
+            "fila": 14,
+            "homoclave": "ODAPAS/18/2026",
+            "dependencia": "O D A P A S",
+            "nombre": "Constancia de servicios de agua potable y drenaje para la subdivisón de predios",
+            "motivo_inclusion": "Para orientar sobre la constancia de servicios de agua y drenaje requerida para subdividir predios.",
+            "requisitos_observaciones": "1.\tEscrito de petición dirigido al director general del O.D.A.P.A.S. solicitando el Dictamen de Factibilidad que contiene la Evaluación técnica de agua, drenaje, alcantarillado y tratamiento de aguas residuales con ubicación exacta del predio y especificando su uso.\n2.\tRecibo de pago de agua potable y predio cinco años atrás y el año vigente.\n3.\tDocumento que acredite la propiedad con colindancias y superficie de terreno\n4.\tIdentificación oficial\n5.\tCarta poder o poder notarial en caso de tercera persona (copia INE de testigos\n6.\tPlano donde se indiquen las/los predios resultantes con medidas y colindancias\n7.\tPago de derechos, por la extensión del dictamen de la constancia de servicios de agua potable y drenaje para la subdivisión de predios."
+        },
+        {
+            "hoja": "Mi casa",
+            "fila": 15,
+            "homoclave": "ODAPAS/19/2027",
+            "dependencia": "O D A P A S",
+            "nombre": "Servicios Hidrosanitarios ",
+            "motivo_inclusion": null,
+            "requisitos_observaciones": "1.\tFormato de solicitud\n2.\tDocumento que acredite la propiedad y/o posesión del inmueble\n3.\tAcreditación de personalidad jurídica (propietario o representante legal\n"
+        },
+        {
+            "hoja": "Mi casa",
+            "fila": 16,
+            "homoclave": "ODAPAS/20/2028",
+            "dependencia": "O D A P A S",
+            "nombre": "Factibilidad de servicios de agua y alcantarillado ",
+            "motivo_inclusion": null,
+            "requisitos_observaciones": "1.\tFormato de solicitud.\n2.\tDocumento que acredite la propiedad y/o posesión del inmueble\n3.\tAcreditación de la personalidad jurídica (propietario o representante legal\n4.\tProyecto de instalaciones hidráulicas\n•\tPlano arquitectónico con cuadro de áreas con la instalación de la captación y aprovechamiento de aguas pluviales\n•\tPlano hidráulico sanitario con la instalación de la captación y aprovechamiento de aguas pluviales\n•\tMemoria de cálculo hidráulico-sanitaria con la instalación de la captación y aprovechamiento de aguas pluviales\n\nNota: recibo de Pago de agua y predio para cotejo"
+        },
+        {
+            "hoja": "Mi casa",
+            "fila": 17,
+            "homoclave": "DDU/05/2026",
+            "dependencia": "Dirección Desarrollo Urbano",
+            "nombre": "Constancia de regularización",
+            "motivo_inclusion": "Para recibir orientación sobre la regularización de inmuebles.",
+            "requisitos_observaciones": "I.- Solicitud debidamente llenada y requisitada. (En el croquis especificar nombre de calles y colindancias).\n2.- Identificación oficial vigente con fotografía del solicitante.\n- Carta poder en caso de ser representante legal. (anexar copia simple de la identificación oficial vigente con fotografía de poderdante, apoderado y testigos).\n3.- Documento que acredite la propiedad inscrita en el\nInstituto de la Función Registral del Estado de México. (IFREM)\n \n-Escritura pública que acredite la propiedad a favor del peticiona rio;\n-Sentencia o resolución judicial y auto que contenga la declaratoria que aquella haya causado ejecutoria, en la cual se constituya el derecho real a favor de la peticionaria.\n4.- Boleta predial\n5.- Constancia de situación Fiscal (RFC), vigente e impresa y correo electrónico. En caso de requerir factura.\n6.- Licencia de construcción vigente o su prorroga correspondiente\n7.- Planos arquitectónicos anteriores autorizados en original.\n0 La documentación deberá presentarse en original y copia simple para su cotejo."
+        },
+        {
+            "hoja": "Mi casa",
+            "fila": 18,
+            "homoclave": "DDU/20/2026",
+            "dependencia": "Dirección Desarrollo Urbano",
+            "nombre": "Constancia Municipal de identificacion y uso del predio",
+            "motivo_inclusion": "Para conocer la identificación y uso municipal del predio.",
+            "requisitos_observaciones": "I. Formato de solicitud\nII. Acreditación de la personalidad jurídica del\npropietario o representante legal\nIII. Pago de derechos\nIV. Recibo de pago predial\nRequisito adicional para la constancia de\nalineamiento y/o constancia de número oficial\nV. Documento que acredite la propiedad del predio"
+        },
+        {
+            "hoja": "Mi casa",
+            "fila": 19,
+            "homoclave": "DDU/21/2026",
+            "dependencia": "Dirección Desarrollo Urbano",
+            "nombre": "Licencia De Uso de Suelo",
+            "motivo_inclusion": "Para orientar sobre el uso de suelo permitido para un inmueble.",
+            "requisitos_observaciones": "I.\t Formato de solicitud debidamente llenado con tinta azul y requisitado.\n\n\nII.\t Documento que acredite la personalidad jurídica de la persona solicitante o representante legal \nIII.\t Recibo de pago predial\nIV.\t Documento que acredite la legal posesión o propiedad del predio.  (Cuando la solicitud la realice la persona arrendadora y tramite una nueva Licencia de Uso de Suelo en su modalidad comercial, deberá adjuntar el documento que acredite legal posesión del inmueble.)\n\n* Unidades económicas Refrendo                              \nI. Formato de solicitud debidamente llenado en tinta azul, y requisitado.\n\nII. Documento que acredite la personalidad jurídica de la persona solicitante. \n\nIII. Licencia de uso de suelo comercial anterior.                   \nEn caso de Licencia de uso de suelo en su modalidad comercial, se deberá entregar adicionalmente:\nI. Evaluación de Impacto Estatal (Unidades económicas de alto impacto estipuladas en el artículo 5.35 del Código Administrativo del Estado de México) \nII. DGM: Dictamen de Giro Municipal o DUF: Dictamen Único de Factibilidad (Unidades económicas de mediano y/o alto impacto)"
+        },
+        {
+            "hoja": "Mi familia",
+            "fila": 2,
+            "homoclave": "SHA/06/2026",
+            "dependencia": "Secretaria del Ayuntamiento",
+            "nombre": "Constancia de Identidad",
+            "motivo_inclusion": null,
+            "requisitos_observaciones": "El (la) interesado (a) y sus testigos tendrán que presentarse con la siguiente documentación en original para cotejo:\n \n1.- Acta de nacimiento del interesado actualizada y en buen estado. \nEn caso de registro extemporáneo civil presentar constancias de no registro civil del Municipio de Nezahualcóyotl, del Municipio de Chimalhuacán y de la Ciudad de México y/o lugar de origen. Es necesario presentar las tres constancias.\n\n\n2.- Comprobante de domicilio reciente no mayor a tres meses de antigüedad a la fecha de la solicitud como: recibo de luz, teléfono, Pago de predio. Pago de Agua, afore o correspondencia bancaria a nombre del solicitante o que coincida con los datos de las credenciales para votar de sus testigos. SI el comprobante de domicilio lo obtienen de manera digital deberán de imprimirlo cuidando que   contengan la firma y sello digital, así como el código QR. No se aceptan impresiones de Totalplay ni de izzi.\n3.- Una fotografía del (de) (la) solicitante de frente de estudio fotográfico reciente, tamaño infantil, impresa en papel fotografía mate. No se acepta foto de celular o digital, ni con fondo de color. Sin accesorios en el rostro.\n\nPresentarse con dos testigos consanguíneos (familiares que coincidan con los apellidos del solicitante) con:\n\n4.-con credenciales para votar vigentes y actualizadas.\n5.- actas de nacimiento vigentes y actualizadas del primer testigo.\n6.-comprobante de domicilio reciente no mayor a tres meses que coincidan los datos con su credencial para votar. En caso de tener oculta la dirección en su credencial para votar  tendrán que presentar comprobante de domicilio a su nombre. Si el comprobante de domicilio lo obtienen de manera digital deberán de imprimirlo cuidando que   contengan la firma y sello digital, así como el código QR. No se aceptan impresiones de Totalplay ni de izzi.\n\nEn caso de ser niño, niña o adolescente el (la) solicitante, los testigos necesariamente y exclusivamente deberán de ser sus padres. (Con los documentos descritos en el paso número 4, 5, y 6), si alguno de los padres falleció presentar acta de defunción y otro familiar directo con la documentación que se pide en el punto número 4, 5, y 6.\n\nSi la constancia es para un familiar que se encuentra hospitalizado, es necesario presentar la constancia de hospitalización reciente, emitida por el hospital; del área de trabajo social sellada y firmada.\nEl trámite de Constancias de Identidad es solo para habitantes del Municipio de Nezahualcóyotl, que así o acrediten."
+        },
+        {
+            "hoja": "Mi familia",
+            "fila": 3,
+            "homoclave": "SHA/07/2026",
+            "dependencia": "Secretaria del Ayuntamiento",
+            "nombre": "Constancia  de  Residencia",
+            "motivo_inclusion": null,
+            "requisitos_observaciones": "El (la) solicitante  y en su caso los testigos tendrán que presentarse con la siguiente documentación en original para cotejo:\n\n1.- Identificación oficial con fotografía del solicitante, solamente siendo aceptadas: Credencial para votar, cartilla militar, cédula profesional o pasaporte. Cualquiera de ellas vigente, actualizada y en buen estado. \n2.- Comprobante de domicilio reciente, no mayor a tres meses de antigüedad a la fecha de la solicitud como: recibo de luz, teléfono, Pago de predio, Pago de Agua, afore o correspondencia bancaria a nombre del solicitante o que coincidan con los datos de su credencial para votar. Si el comprobante de domicilio se obtiene de manera digital, deberá ser impreso, cuidando que contenga la firma y sello digital, así como el código QR. No se aceptarán impresiones de Totalplay ni de izzi.\n\n3.- Una fotografía del (la) solicitante reciente de estudio fotográfico y tamaño infantil, impresas en papel fotografía mate. No se aceptan fotos de celular o digitales, ni con fondos de color. Sin accesorios.\n\nEn caso de que la credencial para votar del solicitante no esté actualizada, pero si vigente y no coincidan los datos de su comprobante de domicilio con los datos de su credencial para votar y no tenga comprobante de domicilio a su nombre o tenga oculta la dirección en su credencial para votar, tendrá que presentarse con: \n\n4.- Un primer testigo de su misma casa y número oficial; con credencial para votar vigente y actualizada.\n5.- Comprobante de domicilio reciente no mayor a tres meses de antigüedad a la fecha de solicitud como: recibo de luz, teléfono, Pago de predio, Pago de Agua, afore o correspondencia que coincidan con los datos de su credencial para votar.\nSi el comprobante de domicilio lo obtienen de manera digital deberán imprimirlo cuidando que contenga la firma y sello digital, así como el código QR. No se aceptan comprobantes de Totalplay ni de izzi.\n6.- Un segundo testigo de la misma calle, no de la misma casa y no del mismo número oficial del solicitante; con credencial para votar vigente y actualizada.\n7.- Comprobante de domicilio reciente no mayor a tres meses de antigüedad a la fecha de solicitud como: recibo de luz, teléfono, Pago de predio, Pago de Agua, afore o correspondencia que coincidan con los datos de su credencial para votar.\nSi el comprobante de domicilio lo obtienen de manera digital deberán imprimirlo cuidando que contenga la firma y sello digital, así como el código QR. No se aceptan comprobantes de Totalplay ni de izzi.\n\nEn caso de que los testigos tengan oculta su dirección en su credencial para votar, tendrán que presentar comprobante de domicilio vigente a su nombre.\nEl trámite de Constancias de Residencia es solo para los habitantes del Municipio de Nezahualcóyotl, que así lo acrediten."
+        },
+        {
+            "hoja": "Mi familia",
+            "fila": 4,
+            "homoclave": "SHA/09/2026",
+            "dependencia": "Secretaria del Ayuntamiento",
+            "nombre": "Constancia de No Registro Militar.",
+            "motivo_inclusion": null,
+            "requisitos_observaciones": "1 Acta de Nacimiento\n2 Comprobante de domicilio\n3 Credencial INE"
+        },
+        {
+            "hoja": "Mi familia",
+            "fila": 5,
+            "homoclave": "SHA/10/2026",
+            "dependencia": "Secretaria del Ayuntamiento",
+            "nombre": "Constancia de Procedencia U Origen",
+            "motivo_inclusion": null,
+            "requisitos_observaciones": "El (la) solicitante y sus testigos tendrán que presentarse con la siguiente documentación en original para cotejo:\n\n1.- Acta de nacimiento actualizada y en buen estado de solicitante, donde demuestre ser originario o registrado en el Municipio de Nezahualcóyotl.\n\n2.- Comprobante de domicilio reciente no mayor a tres meses de antigüedad a la fecha de la solicitud como: recibo de luz, teléfono, Pago de predio. Pago de Agua, afore o correspondencia bancaria a nombre del (la) solicitante o que coincidan con los datos de las credenciales para votar de sus testigos. Si el comprobante de domicilio lo obtienen de manera digital deberán de imprimirlo cuidando que   contengan la firma y sello digital, así como el código QR. No se aceptan impresiones de Totalplay ni de izzi. En caso de tener oculta la dirección en sus credenciales para votar tendrán que presentar comprobante de domicilio a su nombre.\n\n3.- Una fotografía reciente del (de) (la)  solicitante de estudio fotográfico y tamaño Pasaporte, impresas en papel fotografía mate. No se aceptan fotos de celular o digitales, ni con fondos de color. Sin accesorios.\n\n4.- En caso de ser niño, niña o adolescente el (la) solicitante, los testigos necesariamente y exclusivamente deberán de ser sus padres. Con los documentos que se describen en el punto No.5, 6 y 7.\n\n5.-Presentarse con dos testigos consanguíneos (familiares que coincidan con sus apellidos del (la) solicitante) exclusivamente con credencial para votar vigente y actualizada,\n6.- actas de nacimiento actualizadas y en buen estado.\n7.-comprobante de domicilio reciente no mayor a tres meses que coincidan los datos con su credencial para votar. En caso de tener oculta la dirección en sus credenciales para votar (los testigos), tendrán que presentar comprobante de domicilio a su nombre. Si el comprobante de domicilio lo obtienen de manera digital deberán de imprimirlo cuidando que   contengan la firma y sello digital, así como el código QR. No se aceptan impresiones de Totalplay ni de izzi.\n\n 8.-En caso de haber sido residente el (la) solicitante del Municipio de Nezahualcóyotl y que esta sea su última procedencia, presentar documentos que así lo acrediten, por ejemplo: credenciales para votar, acta de matrimonio del Municipio de Nezahualcóyotl, boletas de estudio en el Municipio de Nezahualcóyotl, actas de nacimiento de hijos registrados en el Municipio de Nezahualcóyotl, etc.\n\nEl trámite de Constancia de Procedencia u Origen es sólo para los originarios o residentes del Municipio de Nezahualcóyotl, que así lo acrediten."
+        },
+        {
+            "hoja": "Mi familia",
+            "fila": 6,
+            "homoclave": "SHA/15/2026",
+            "dependencia": "Secretaria del Ayuntamiento",
+            "nombre": "Expedición de Constancias informativas de : Modo honesto de vida,para beca, dependencia economica, no registro, concubinato, ingresos para hospital.",
+            "motivo_inclusion": "Para solicitar alguna de las constancias informativas previstas en la cédula.",
+            "requisitos_observaciones": "PARA TODAS LAS CONSTANCIAS:\n* Comparecencia personal de los solicitantes\n*Exhibir identificación oficial con fotografía (Pasaporte, Cédula\nProfesional con fotografía; en el caso de la cédula profesional\n electrónica, debe acompañarse con otra identificación oficial).\n*Credencial para votar vigente, expedida por el Instituto Nacional\nElectoral.\n*Comprobante de domicilio con vigencia no mayor a 3 meses \nPARA BECAS: además de los requisitos anteriores\n*Acta de nacimiento del estudiante.\n* Convocatoria del programa de becas.\nDE NO REGISTRO: además de los requisitos anteriores\n* Expediente conformado por los requisitos que le solicita la Oficialía del Registro Civil.\n DEPENDENCIA ECONÓMICA: además de los requisitos anteriores\n*Acta de nacimiento del dependiente económico.\n*Identificación oficial del dependiente económico\n\n MODO HONESTO DE VIDA: además de los requisitos anteriores\n*Último recibo de nómina.\n*Oficio de la Corporación.\n*Clave Única de Identificación Permanente (CUIP)\nCONCUBINATO: además de los requisitos anteriores\n*Acta de nacimiento actualizadas de los concubinos. (actualizadas)\n*Acta de nacimiento de los hijos en común (si los hay)."
+        },
+        {
+            "hoja": "Mi familia",
+            "fila": 7,
+            "homoclave": "SHA/16/2026",
+            "dependencia": "Secretaria del Ayuntamiento",
+            "nombre": "Expedición de Certificación de Documentos.",
+            "motivo_inclusion": "Para solicitar certificación de documentos.",
+            "requisitos_observaciones": "1. Solicitud por escrito dirigida a la Secretaria del Ayuntamiento.\n2. Identificación Oficial Vigente. \n3. Acreditar el interés jurídico. \n4. Previo pago de derechos."
+        },
+        {
+            "hoja": "Mi familia",
+            "fila": 8,
+            "homoclave": "SHA/19/2026",
+            "dependencia": "Secretaria del Ayuntamiento",
+            "nombre": "Petición de Copías Simples y/o certificadas",
+            "motivo_inclusion": "Para solicitar copias simples o certificadas.",
+            "requisitos_observaciones": "* Petición por escrito, dirigida a la persona Titular de la Coordinación de Justicia Cívica, que deberá contener:\nNombre, Domicilio para oír y recibir notificaciones dentro del territorio municipal; en los casos en que se actúe a nombre de otra persona, deberá acreditar su personalidad con carta poder o poder notarial, finalidad de la petición, número telefónico para localización inmediata y firma autógrafa\n* Identificación oficial vigente, (Credencial para votar expedida por el Instituto Nacional Electoral, pasaporte vigente, cédula profesional)"
+        },
+        {
+            "hoja": "Mi familia",
+            "fila": 9,
+            "homoclave": "SHA/23/2026",
+            "dependencia": "Secretaria del Ayuntamiento",
+            "nombre": "Recepción del Tramite de Apéndice en copia simple de los Actos y hechos del registro civil",
+            "motivo_inclusion": "Para gestionar la recepción del trámite de apéndice de actos y hechos del Registro Civil.",
+            "requisitos_observaciones": "1. Formato de solicitud con aviso de privacidad dirigida a la persona titular de la Secretaria del Ayuntamiento solicitando copia del apéndice (certificada o simple)\n2. Copia certificada del acto o hecho a tramitar expedida por la oficina del registro civil. (para cotejo) dos copias simples del acta de la cual se solicita el apéndice\n3. Identificación Oficial vigente del interesado (INE, Pasaporte, Licencia de conducir vigente, Cartilla Militar Liberada) (En caso de ser menor de edad, tendrá que ser de la madre, padre o de la persona que ejerza la patria protestad, previa comprobación).\n4. En caso de que la persona interesada no acuda para tramitar su apéndice se solicitara carta poder simple dos copias de la identificación de quien otorga el poder dos copias de la identificación de quien recibe el poder y dos copias de identificación de dos testigos.\n"
+        },
+        {
+            "hoja": "Mi familia",
+            "fila": 10,
+            "homoclave": "SHA/25/2026",
+            "dependencia": "Secretaria del Ayuntamiento",
+            "nombre": "Servicio de gestión, para la emisión del pasaporte ordinario por primera vez para personas mayores de edad.",
+            "motivo_inclusion": "Gestión de pasaporte ordinario por primera vez para personas mayores de edad.",
+            "requisitos_observaciones": "•\tDOCUMENTO QUE ACREDITE LA NACIONALIDAD MEXICANA\na) Copia certificada del acta de nacimiento expedida por la oficina del registro civil mexicano. El registro de nacimiento no debe ser extemporáneo (OCURRIDO DESPUES DE DIEZ AÑOS DE LA FECHA DE NACIMIENTO), si rebasa la temporalidad, solicite al personal la información de  “Documentación complementaria para actas de nacimiento con registro extemporáneo”;\nb) Copia certificada del acta de nacimiento expedida por las oficinas consulares.\nc) Original del certificado de nacionalidad mexicana;\nd) Original de la declaratoria de nacionalidad mexicana por nacimiento;\ne) Original de la carta de Naturalización; \nf) Original del certificado de Matrícula Consular de Alta Seguridad; \n•\tDOCUMENTO QUE ACREDITE LA IDENTIDAD\npresentar el original de uno de los siguientes documentos oficiales con fotografía y firma del titular, cuyos datos deberán concordar fielmente con los del documento con el que esté acreditando la nacionalidad:\na) Credencial para votar expedida por el Instituto Federal Electoral (IFE) o Instituto Nacional Electoral (INE);\nb) Cédula Profesional;\nc) Título Profesional;\nd) Carta de pasante;\ne) Cartilla de Identidad del Servicio Militar Nacional Liberada;\nf) Credencial vigente expedida por el Instituto Nacional de las Personas Adultas Mayores (INAPAM);\ng) Credencial Nacional para Personas con discapacidad emitida por el Sistema Integral para la Familia (DIF).\nh) Certificado de Matrícula Consular de alta seguridad;\ni) Carta de naturalización;\nj) Certificado de nacionalidad mexicana;\nk) Declaratoria de nacionalidad mexicana por nacimiento;\nl) Credencial de servicios médicos de una institución pública de salud o seguridad social, con fotografía cancelada con el sello oficial de la institución, firma y cargo de quien la expide. En caso de credenciales en formato digital, podrán ser aceptadas aun cuando el sello no cancele la fotografía; y\nm) Credencial para jubilados o pensionados, emitida por una institución de seguridad social, con fotografía cancelada con el sello oficial, firma y cargo de quien la expide. En caso de credenciales en formato digital, podrán ser aceptadas aun cuando el sello no cancele la fotografía; \n* Copia simple de la Clave Única de Población, certificada y verificada por el registro civil. \n* COMPROBANTE DE PAGO DE DERECHOS.\n     - 3 AÑOS $ 1,795.00\n    -  6 AÑOS $ 2,440.00\n    - 10 AÑOS $ 4,280.00\n\n\nEl costo por la vigencia del pasaporte estará sujeto a los cambios estipulados en el artículo 20 de la Ley Federal de Derechos vigente”.\n\n\nEl 50% de descuento es aplicable para personas mayores de 60 años, personas con discapacidad y trabajadores agrícolas temporales México-Canadá.\nLas personas con discapacidad deberán presentar credencial de discapacidad, emitida por el DIF, u original del certificado expedido por alguna institución pública de salud. "
+        },
+        {
+            "hoja": "Mi familia",
+            "fila": 11,
+            "homoclave": "SHA/26/2026",
+            "dependencia": "Secretaria del Ayuntamiento",
+            "nombre": "Servicio de gestión, para la emisión del pasaporte ordinario por primera vez para personas menores de edad.",
+            "motivo_inclusion": "Gestión de pasaporte ordinario por primera vez para personas menores de edad.",
+            "requisitos_observaciones": "•\tDOCUMENTO QUE ACREDITE LA NACIONALIDAD MEXICANA\na) Copia certificada del acta de nacimiento expedida por la oficina del registro civil mexicano El registro de nacimiento no debe ser extemporáneo (OCURRIDO DESPUES DE DOS AÑOS DE LA FECHA DE NACIMIENTO), si rebasa la temporalidad, solicite al personal la información de  “Documentación complementaria para actas de nacimiento con registro extemporáneo”;\nb) Copia certificada del acta de nacimiento expedida por las oficinas consulares.\ne) Original de la carta de Naturalización; \nf) Original del certificado de Matrícula Consular a que refiere el artículo 3, fracción VI, de la Ley de Nacionalidad;\n             *ACREDITAR LA IDENTIDAD CON ALGUNO DE LOS SIGUIENTES DOCUMENTOS:\na) Constancia médica con fotografía, exclusivamente para menores de 7 años, acompañada de una copia simple y legible de la cédula o título profesional con fotografía y firma de quien la emite\nb) Certificado escolar expedido por la Secretaría de Educación Pública (SEP)\nc)Constancia del grado de estudios que cursa\nd)Credencial escolar vigente\ne) Cédula de identidad personal\nf) Constancia médica con fotografía, \nexclusivamente para menores de 7 años, \nacompañada de una copia simple y legible\nde la cédula o título profesional con fotografía y firma de quien la emite\ng) Certificado escolar expedido por la \nSecretaría de Educación Pública (SEP)\nh) Constancia del grado de estudios que cursa\ni)Carta de Naturalización\nCredencial de servicios médicos de una \ninstitución pública de salud o seguridad social\nj) Certificado de Matrícula Consular de alta seguridad\n\nk) Credencial nacional para personas con discapacidad\n\n\nNota: La constancia del médico familiar, que atendió el parto o del pediatra debe ser en hoja membretada que contenga número de la cédula profesional, nombre del menor y de los padres y tiempo de ser el médico tratante. Deberá contener fotografía del menor con el sello o firma del médico sobre la misma, nombre y firma del médico suscribiente y deberá hacerse válida dentro de los 90 días naturales a partir de su expedición.\n\nLa copia fotostática debe ser legible, en blanco/negro y será aceptada con el anverso (delantero) y reverso (vuelta) en el mismo frente de la hoja. Cuando el tamaño de la identificación no lo permita, las copias deberán ser en hojas separadas.\n\n*COMPARECENCIA DE AMBOS PADRES O QUIEN EJERZA PATRIA POTESTAD, PRESENTANDO ALGUNOS DE LOS SIGUIENTES DOCUMENTOS OFICIALES IDENTIFICACIONES VIGENTES CON FOTOGRAFÍA Y FIRMA DEL TITULAR COMO MEDIO DE IDENTIFICACIÓN, CUYOS DATOS DEBERÁN COINCIDIR FIELMENTE CON SU NOMBRE ASENTANDO EN EL ACTA DE NACIMIENTO O CARTA DE NATURALIZACIÓN DE LA PERSONA MENOR DE EDAD:\na) Pasaporte mexicano\nb) Credencial para votar del Instituto Nacional Electoral (INE/IFE)\nc) Título Profesional\nd) Carta de Pasante\ne) Cartilla de Identidad del Servicio Militar Nacional liberada\nf) Credencial del Instituto Nacional de las Personas Adultas Mayores (INAPAM)\ng) Cédula de Identidad Ciudadana\nh) Certificado de Matrícula Consular de alta seguridad\ni) Carta de Naturalización\nj) Certificado de nacionalidad mexicana\nK) Declaratoria de nacionalidad mexicana por nacimiento\nl) Credencial de servicios médicos de una institución pública de salud o seguridad social\nm) Credencial para jubilados o pensionados\nn) Credencial nacional para personas con discapacidad\nñ) Pasaporte extranjero vigente\no) Tarjeta vigente de visitante o residente expedido por el Instituto Nacional de Migración (INM)\n* Copia simple de la Clave Única de Población, Certificada por el registro civil. \n*  COMPROBANTE DE PAGO DE DERECHOS.\n     - 1 AÑO $ 920.00\n     - 3 AÑOS $1,795.00\n    -  6 AÑOS $2,440.00\n\nEl costo por la vigencia del pasaporte estará sujeto a los cambios estipulados en el artículo 20 de la Ley Federal de Derechos vigente.\n\n\nEl beneficio del 50% en los costos del pasaporte es aplicable a personas menores de edad con discapacidad, quienes deberán comprobarlo mediante la presentación de uno de los siguientes documentos:\na) Original de la constancia o certificado médico expedido por alguna institución pública de salud o de seguridad social.\nb) Original y copia de la credencial nacional para personas con discapacidad expedida por el Sistema Nacional para el Desarrollo Integral de la Familia (DIF).\n\nNota: El pasaporte con vigencia de 1 año, solo se expide a menores de 3 años.\n"
+        },
+        {
+            "hoja": "Mi familia",
+            "fila": 12,
+            "homoclave": "SHA/27/2026",
+            "dependencia": "Secretaria del Ayuntamiento",
+            "nombre": "Servicio de gestión, para la renovación del pasaporte ordinario para personas mayores de edad.",
+            "motivo_inclusion": "Gestión de renovación de pasaporte ordinario para personas mayores de edad.",
+            "requisitos_observaciones": "\n\n    *PASAPORTE ORIGINAL Y COPIA\n   \n\nSólo en los siguientes casos deberá acreditar la nacionalidad mexicana e identidad:\na) Si su pasaporte fue expedido antes de 1995\nb) En caso de robo, pérdida o destrucción\nc) En caso de mutilación o por deterioro notorio. El pasaporte deberá ser presentado en la Delegación de la SRE u Oficina de Enlace Estatal o Municipal con la SRE y llenar la forma correspondiente que se le proporcionará gratuitamente\n\nd) Si su pasaporte fue expedido en alguna Oficina Consular de México, en este caso únicamente deberá acreditar la nacionalidad mexicana, debido a que su pasaporte es su medio de identificación\nSi usted se encuentra en alguno de los supuestos señalados, consulte los requisitos para el trámite del pasaporte ordinario para personas mayores de edad\n\nEn caso de robo, pérdida, o destrucción del pasaporte usted deberá adicionalmente, cumplir con lo siguiente:\na) Cuando el hecho ocurra en el territorio nacional, deberá levantar un acta ante el Ministerio Público o autoridad competente y entregarla en original a la SRE, comunicándole a la vez y bajo protesta de decir verdad, el hecho y las circunstancias en que hubiera ocurrido a través de la forma que le será proporcionada de manera gratuita\nb) Si el hecho ocurrió en el extranjero, entregará el acta levantada ante la Oficina Consular o autoridad competente del país. La SRE podrá requerirle que el acta esté legalizada o apostillada y traducida al español\nRENOVACIÓN POR REASIGNACIÓN PARA CONCORDANCIA SEXO-GENERICA O IDENTIDAD DE GENERO. \na) En caso de que la Secretaría no haya sido notificada del juicio para la reasignación para la concordancia sexo-genérica o del trámite administrativo de identidad de género, el solicitante podrá entregarlo en la Delegación.\nb) En caso contrario, la Secretaría lo solicitará a la Oficina Central del Registro Civil de la Ciudad de México, por lo que el tiempo de respuesta queda sujeto al que establezca dicha autoridad.\nc)Si en el proceso de verificación del acta de nacimiento, se detecta que el acta de nacimiento primigenia no ha sido reservada, el solicitante deberá realizar el procedimiento correspondiente de conformidad con la legislación aplicable.\n\n\n\nEN CASO DE REQUERIR LA INCORPORACIÓN DEL APELLIDO DE SU CÓNYUGE EN EL APARTADO CORRESPONDIENTE QUE SE ENCUENTRA DENTRO DE LA HOJA DE DATOS DEL PASAPORTE, DEBERÁ ENTREGAR UNO DE LOS SIGUIENTES DOCUMENTOS:\n\na) Copia certificada del acta de matrimonio expedida por la oficina del Registro Civil mexicano \n\nb) Copia certificada del acta de matrimonio expedida por las Oficinas Consulares mexicanas\n\nNota: El nombre del solicitante del pasaporte, será estrictamente acorde al acta de nacimiento o carta de naturalización y, en ningún caso, se pondrá la preposición “De” más el apellido del cónyuge. Sólo se ingresará en el apartado “Apellido del cónyuge” lo que corresponda.\n*Copia simple de la Clave Única de Población, certificada y verificada por el registro civil. \n COMPROBANTE DE PAGO DE DERECHOS.\n    - 3 AÑOS $ 1,795.00\n    -  6 AÑOS $ 2,440.00\n    - 10 AÑOS $ 4,280.00\n\nEl costo por la vigencia del pasaporte estará sujeto a los cambios estipulados en el artículo 20 de la Ley Federal de Derechos vigente”.\n\nEl 50% de descuento es aplicable para personas mayores de 60 años, personas con discapacidad y trabajadores agrícolas temporales México-Canadá.\nLas personas con discapacidad deberán presentar credencial de discapacidad, emitida por el DIF, u original del certificado expedido por alguna institución pública de salud. "
+        },
+        {
+            "hoja": "Mi familia",
+            "fila": 13,
+            "homoclave": "SHA/28/2026",
+            "dependencia": "Secretaria del Ayuntamiento",
+            "nombre": "Servicio de gestión, para la renovación del pasaporte ordinario para personas menores de edad.",
+            "motivo_inclusion": "Gestión de renovación de pasaporte ordinario para personas menores de edad.",
+            "requisitos_observaciones": "*Acreditar la filiación de la persona menor de edad presentando alguno de los siguientes documentos:\n\na)\tCopia certificada del acta de nacimiento expedida por la oficina del Registro Civil mexicano\nb)\tCopia certificada del acta de nacimiento expedida por las Oficinas Consulares\nc)\tCopia certificada del acta de nacimiento expedida por las Oficinas Consulares\n\nNota: La copia fotostática debe ser legible, en blanco/negro y será aceptada con el anverso (delantero) y reverso (vuelta) en el mismo frente de la hoja. Cuando el tamaño de la identificación no lo permita, las copias deberán ser en hojas separadas.\n\nComparecencia de ambos padres o quien ejerza patria potestad, presentando algunos de los siguientes documentos oficiales vigentes con fotografía y firma del titular como medio de identificación, cuyos datos deberán coincidir fielmente con su nombre asentando en el acta de nacimiento o carta de naturalización de la persona menor de edad:\n\na)\tPasaporte mexicano\nb)\tCredencial para votar del Instituto Nacional Electoral (INE/IFE)\nc)\tCédula Profesional\nd)\tTítulo Profesional\ne)\tCarta de Pasante\nf)\tCartilla de Identidad del Servicio Militar Nacional liberada\ng)\tCredencial del Instituto Nacional de las Personas Adultas Mayores (INAPAM)\nh)\tCédula de Identidad Ciudadana\ni)\tCertificado de Matrícula Consular de alta seguridad\nj)\tCarta de Naturalización\nk)\tCertificado de nacionalidad mexicana\nl)\tDeclaratoria de nacionalidad mexicana por nacimiento\nm)\tCredencial de servicios médicos de una institución pública de salud o seguridad social\nn)\tCredencial para jubilados o pensionados\no)\tCredencial nacional para personas con discapacidad\np)\tPasaporte extranjero vigente\nq)\tTarjeta vigente de visitante o residente expedido por el Instituto Nacional de migración (INM)\nNota: La copia fotostática debe ser legible, en blanco/negro y será aceptada con el anverso (delantero) y reverso (vuelta) en el mismo frente de la hoja. Cuando el tamaño de la identificación no lo permita, las copias deberán ser en hojas separadas.\n\nSólo en los siguientes casos deberá acreditar la \nnacionalidad mexicana e identidad:\na) En caso de robo, pérdida o destrucción\nb) En caso de mutilación o por deterioro notorio. \nEl pasaporte deberá\n ser presentado en la Delegación de la SRE u Oficina \nde Enlace Estatal o Municipal con la SRE y llenar la forma \ncorrespondiente que se le proporcionará gratuitamente\nc) Si su pasaporte fue expedido en alguna Oficina Consular\n de México, \nen este caso únicamente deberá acreditar la nacionalidad\n mexicana, debido a que su pasaporte es su medio de \nidentificación.\n\nSi usted se encuentra en alguno de los supuestos señalados, \nconsulte los requisitos para el trámite \nde pasaporte ordinario para menores de edad con la presencia de ambos padres o quienes ejercen patria potestad\n\n\nEn caso de robo, pérdida, o destrucción del pasaporte usted deberá\n adicionalmente, cumplir con lo siguiente:\na) Cuando el hecho ocurra en el territorio nacional, deberá levantar\n un acta ante el Ministerio Público o autoridad competente y \nentregarla en original a la SRE, comunicándole a la vez y bajo\n protesta de decir verdad, el hecho y las circunstancias en que \nhubiera ocurrido a través de la forma que le será proporcionada \nde manera gratuita\nb) Si el hecho ocurrió en el extranjero, entregará el acta levantada \nante la Oficina Consular o autoridad competente del país.\n La SRE podrá requerirle que el acta esté legalizada o \napostillada y traducida al español.\n* Copia simple de la Clave Única de Población, certificada  \n verificada por el registro civil. \n*  COMPROBANTE DE PAGO DE DERECHOS.\n       - 1 AÑO $ 920.00\n     - 3 AÑOS $1,795.00\n    -  6 AÑOS $2,440.00\n   \nEl costo por la vigencia del pasaporte estará sujeto a los cambios \nestipulados en el artículo 20 de la Ley Federal de Derechos vigente\n\nEl beneficio del 50% en los costos del pasaporte es aplicable a\npersonas menores de edad con discapacidad, quienes \ndeberán comprobarlo mediante la presentación de uno de los \nsiguientes documentos:\na) Original de la constancia o certificado médico expedido por alguna institución pública de salud o de seguridad social.\nb) Original y copia de la credencial nacional para personas con discapacidad expedida por el Sistema Nacional para el Desarrollo Integral de la\n Familia (DIF).\n\nNota: El pasaporte con vigencia de 1 año, solo se expide a menores\n de 3 años.\n\t\n"
+        },
+        {
+            "hoja": "Mi familia",
+            "fila": 14,
+            "homoclave": "SHA/31/2026",
+            "dependencia": "Secretaria del Ayuntamiento",
+            "nombre": "Solicitud de Busqueda , prestamos y devolución de Documentos en el Archivo General e Historico Municipal.",
+            "motivo_inclusion": "Para buscar documentos en el Archivo General e Histórico Municipal.",
+            "requisitos_observaciones": "1.Presentar escrito dirigido a la Secretaría del Ayuntamiento donde solicita su petición;\n2. Identificación Oficial vigente;\n3. Documento que acredite su personalidad jurídica para realizar la búsqueda."
+        },
+        {
+            "hoja": "Mi familia",
+            "fila": 15,
+            "homoclave": "SHA/33/2026",
+            "dependencia": "Secretaria del Ayuntamiento",
+            "nombre": "Tramite de Cartilla de Identidad de Servicio Militar Nacional (No liberada)",
+            "motivo_inclusion": "Para orientar sobre el trámite de cartilla del Servicio Militar Nacional no liberada.",
+            "requisitos_observaciones": "1 Acta de Nacimiento (no descargada de internet).\n2 CURP\n3 Comprobante de estudios (certificado, constancia de estudios, historial académico o tira de materias con copia de credencial).\n4 Comprobante de domicilio (expedición no mayor a tres meses).\n5 Cuatro fotografías tamaño cartilla (deben medir 21mm del nacimiento normal del cabello al borde inferior de la barbilla, en papel fotográfico mate, blanco y negro o color, no digitalizadas, con playera blanca, el cabello debe ser casquete corto sin nada de patillas, sin cejas depiladas, sin lentes, sin barba, sin bigote que tape los labios, sin aretes, sin cadenas, sin piercing y tatuajes).\n6 En caso de ser Remiso (haber nacido en el año 2007 o años anteriores) y no haber nacido en el Municipio de Nezahualcóyotl debes presentar una Constancia de No Registro, la debes tramitar en la Oficina de Reclutamiento del Municipio o Alcaldía donde naciste. (Revisa tu acta de nacimiento).\n7 Remisos nacidos en el Municipio de Nezahualcóyotl, deben presentar copia de la Credencial de Elector (INE) con domicilio de Nezahualcoyotl."
+        },
+        {
+            "hoja": "Mi proyecto",
+            "fila": 2,
+            "homoclave": "DFEYT/31/2026",
+            "dependencia": "Fomento Economico y Turismo",
+            "nombre": "Licencia de Funsionamiento / Operación",
+            "motivo_inclusion": "Para orientar sobre la licencia de funcionamiento u operación.",
+            "requisitos_observaciones": "REQUISITOS GENERALES.\nMediano y Alto impacto.\nI.\tFormato de solicitud debidamente requisitado, con tinta azul, letra legible y firmada;\nII.\tCopia de la Licencia de uso de suelo municipal vigente;\nIII.\tCopia del documento vigente que acredite la personalidad y/o representación jurídica del propietario del negocio o representante legal (carta poder debidamente requisitada con copias de las identificaciones vigentes de los involucrados);\nIV.\tCopia de la Autorización ambiental vigente al giro que se deberá comprobar con alguno de los siguientes documentos:\nLicencia ambiental Municipal o Evaluación Técnica de Factibilidad en materia de Medio Ambiente Municipal del año corriente (en caso de alta por trámite DGM).\nV.\tCopia del Visto bueno de protección civil vigente que se deberá comprobar con alguno de los siguientes documentos:\nDictamen de Viabilidad en Materia de Protección Civil o Evaluación Técnica de Factibilidad en materia de Protección Civil Municipal del año corriente (en caso de alta por trámite de DGM).\n\nEN CASO DE SER APLICABLE\nI.\tCopia del pago de derechos del año corriente, por la venta de bebidas alcohólicas.\nII.\tCopia de aviso de funcionamiento de salubridad o licencia sanitaria para empresas que manejen alimentos, productos perecederos y áreas de salud.\nIII.\tCopia del Permiso de apertura, instalación y funcionamiento de Casas de Empeño y Comercializadoras.\n*PARA CUALQUIERA DE LAS MODALIDADES\n\n"
+        },
+        {
+            "hoja": "Mi proyecto",
+            "fila": 3,
+            "homoclave": "DFEYT/32/2026",
+            "dependencia": "Fomento Economico y Turismo",
+            "nombre": "Baja de Licencias de Funsionamiento para unidades economicas ",
+            "motivo_inclusion": null,
+            "requisitos_observaciones": "REQUISITOS GENERALES\n\nI.\tFormato de solicitud debidamente requisitado con tinta azul, letra legible y firmada;\nII.\tCopia del documento vigente que acredite la personalidad y/o representación jurídica del negocio y/o del inmueble (carta poder debidamente requisitada con copias de las identificaciones vigentes de los involucrados).\n\nEN CASO DE SER APLICABLE\nCopia del certificado de defunción en caso de fallecimiento del titular de la unidad económica."
+        },
+        {
+            "hoja": "Mi proyecto",
+            "fila": 4,
+            "homoclave": "CPC/01/2026",
+            "dependencia": "Protección Civil",
+            "nombre": "Dictamen de Viabilidad en materia de Protección Civil",
+            "motivo_inclusion": "Para orientar sobre el dictamen de viabilidad en materia de Protección Civil.",
+            "requisitos_observaciones": "PRESENTAR EN VENTANILLA ÚNICA:\n1. Formato de solicitud\n2. Programa específico de Protección Civil que deberá\nincluir:\na)\tRegistro vigente actualizado del consultor\nexterno y/o Inscripción del Programa de\nRegistro Estatal, avalado por la\nCoordinación General de Protección Civil y\nGestión Integral de Registros.\nb)\t Planos internos con identificación de\nriesgos.\nc)\t Organigrama del Comité interno de\nProtección Civil.\nd)\tActa constitutiva del Comité.\ne)\tEvaluación y análisis de riesgos.\nf)\tCroquis de rutas de evacuación, salidas de emergencia y zonas de menos riesgo.\ng)\tCroquis de distribución de equipos contra incendios y señalización.\nh)\tCroquis de ubicación de brigadas.\ni)\tTabla de código de colores para brigadas.\nj)\tCronograma y bitácora de capacitación, con constancia vigente un año.\nk)\tCroquis de equipos de primeros auxilios.\nl)\tPlanes de actuación por tipo de riesgo.\nm)\t Planes de restablecimiento.\nn)\tCopia de cuestionario de clasificación de riesgo, con carta original.\no)\tCalendario de capacitación, año corriente.\np)\tManifiesto declaración de apertura (debe contener los datos de fecha de apertura o inicio de funcionamiento de la Unidad económica).\nq)\tMantenimientos y certificaciones:\nr)\tBitácoras de mantenimiento de equipos contra incendios (con firmas).\na)\tCarta responsiva del servicio de recarga a\nmantenimiento de extintores.\nb)\tÚltima factura o nota de recarga de extintores.\nc)\tCronograma y bitácora de mantenimiento general, con reporte fotográfico.\nd)\tBitácoras de mantenimiento electrónico, sanitario e hidráulico (último mes).\ne)\t Simulacros. Cronograma de bitácora de simulacro, con fechas y firmas.\nDictámenes técnicos vigentes:\n•\tPóliza de daños a terceros.\n•\tInstalaciones eléctricas.\n•\tInstalaciones de gas LP,\n(En debido caso de usar gas LP).\n•\tSeguridad estructural.\nt. Instalaciones y seguridad:\n•\tSistema de alertamiento\nsistémico instalado.\n49\n•\tControl ecológico de plagas\nvigente.\n•\tDetectores de gas humo.\n•\tRescate anti flama.\n•\tBotiquín de primeros auxilios.\nu. Señalización:\n•\tSeñalización de fluidos en\ntuberías.\n•\tSeñalización informática, preventivo y de restricción.\nv. Manifiestos:\n•\tManejo de residuos peligrosos, biológicos infecciosos\nen caso de realizar actividades\nque tengan que ver con cuestiones\nbiológicas.\n•\tPelícula anti-astillante o vidrios templados.\nw. Evidencia que muestre:\n•\t Capacitaciones realizadas.\n•\t Detectores de gas y humo instalados.\n•\t Botiquín de primeros auxilios.\n•\t Sistema de alertamiento sísmico.\n•\t Simulacros ejecutados.\n•\t Señalización de fluidos en tuberías.\n•\t Señalización informativa, preventiva y\n•\tde restricción.\n3. Acreditación de la personalidad jurídica del\npromovente o representante legal\n4. Licencia de uso de suelo, vigente,\nactualizada, en formato digital y legible."
+        },
+        {
+            "hoja": "Mi proyecto",
+            "fila": 5,
+            "homoclave": "CPC/05/2026",
+            "dependencia": "Protección Civil",
+            "nombre": "Aprobación de cumplimiento de normativas de protección civil para unidades economicas fijas,semifijas, ambulantes en la vía Publica, puestos en islas peatonales y stands, emitida por la coordinación de protección civil de la Presidencia Municipal de Nezahulacoyotl.",
+            "motivo_inclusion": "Para orientar sobre el cumplimiento de Protección Civil en unidades económicas.",
+            "requisitos_observaciones": "1. PRESENTAR ESCRITO (oficio) dirigido al Coordinador de Protección Civil. \nSolicitando el documento Aprobatorio de Medidas de Protección Civil en Unidades Económicas de tipo Fijo, Semifijo, Ambulante en la Vía Pública y Stand, donde se especificará lo siguiente:\n•\tDenominación o razón social de la Unidad Económica (incluir nombre comercial). \n•\tNombre del propietario o responsable. \n•\tCroquis de localización (calle y número, medidas del establecimiento Fijo, Semifijo o ambulante en la vía pública). \n•\tDías y horario de atención. \n•\tNúmero telefónico de contacto del propietario o responsable. \n•\tCarta responsiva del proveedor de extintores. \n•\tDictamen de Cumplimiento del Proveedor de Extintores.\n2. SOLICITAR CAPACITACIÓN a la Coordinación de Protección Civil en los siguientes temas: \n•\tPrimeros Auxilios. \n•\tCombates de Incendios. \n•\tUso, Manejo y Transporte de Gas L.P. En caso de ya contar con ellos presentar las constancias con Validez (no mayor a un año)\n3. MEDIDAS DE SEGURIDAD A CUMPLIR: \n3.1 USO DE CILINDROS DE GAS L.P. \n•\tContar con Regulador y Manguera de Alta Presión. Utilizar Cilindro de Gas L.P. no mayor a 10 kg en óptimas condiciones. \n•\tUsar Cilindros de Gas L.P. a una distancia mínima de 2.5 mts. respecto a la fuente de ignición. \n•\tUsar solamente un Cilindro de Gas L.P. \n•\tMantener los Cilindros de Gas L.P. siempre en condiciones de fácil acceso y descubiertos. \n3.2 USO DE INSTALACIÓN ELÉCTRICA.\n•\tContar con Medidor y Caja de Fusibles (para Puestos Fijos) adecuada al tipo de Unidad al Económica. \n•\tUsar Extensión de uso rudo, sin enmendaduras y debidamente aislada (para Puestos Semifijos y Ambulantes). \n3.3. USO DE CARBÓN O MADERA: \n•\tMantener la braza alejada de materiales o artículos inflamables además de instalarlo lejos del posible contacto de los usuarios que no la estén manipulando. \n3.4. EXTINTOR DE P.Q.S. (Polvo Químico Seco) \n•\tEste requisito solo aplica en caso presentar el uso de algún punto mencionado con anterioridad. \n•\tDe 2.5 kg. cómo mínimo. \n3.5. BOTIQUÍN DE PRIMEROS AUXILIOS.\n4. IDENTIFICACIÓN OFICIAL DEL SOLICITANTE"
+        },
+        {
+            "hoja": "Complementarios",
+            "fila": 2,
+            "homoclave": "SHA/02/2026",
+            "dependencia": "Secretaria del Ayuntamiento",
+            "nombre": "Busqueda de Documentos en el Archivo de Panteón Municipal de Nezahualcoyotl.",
+            "motivo_inclusion": "Apoyar a familiares que necesitan buscar documentos en el Archivo de Panteón Municipal.",
+            "requisitos_observaciones": "1.\tPresencia del Titular del Contrato de Inhumación\nIdentificación oficial vigente del titular del Contrato de inhumación"
+        },
+        {
+            "hoja": "Complementarios",
+            "fila": 3,
+            "homoclave": "DMA/21/2026",
+            "dependencia": "Dirección de Medio Ambiente",
+            "nombre": "Licencia Ambiental Municipal",
+            "motivo_inclusion": "Orientar sobre la Licencia Ambiental Municipal cuando corresponda a una unidad económica.",
+            "requisitos_observaciones": "I.\tFormato de solicitud\nII.\tAcreditación de la personalidad jurídica (física o moral) del propietario o representante legal.\nIII.\tInventario de residuos generados:\n● Pago de basura (servicio público o privado)\n● Certificado de fumigación que contenga la lista de los químicos empleados, del año en curso\n\nIV.\tConstancia municipal de identificación y uso del predio vigente (en su modalidad cedula de zonificación) \nSegún aplique:\n● Estudio de emisiones a la atmósfera y/o de aguas residuales del año en curso (de acuerdo con la tabla de clasificación de la Dirección de Medio Ambiente)\n● Manifiesto de la disposición final de los residuos de manejo especial y/o peligros (apegándose a las normas: NTEA-013-SMA-RS-2011, NOM-161-SEMARNAT-2011 y NOM-052-SEMARNAT-2005, así como las demás normas ambientales vigentes y aplicables).\nEn caso de tramitar la licencia ambiental por primera vez, se conceden 90 días naturales para realizar los estudios de aguas residuales y/o emisiones a la atmósfera correspondientes, de acuerdo con la tabla de clasificación de la Dirección de Medio Ambiente, e ingresar los resultados en ventanilla única como parte del inventario de los residuos generados. \nEn caso de refrendo de la licencia ambiental, será necesario presentar los resultados de los estudios de aguas residuales y/o emisiones a la atmósfera, de acuerdo con la tabla de clasificación de la Dirección de Medio Ambiente, al momento de ingresar el trámite en ventanilla única como parte del inventario de los residuos generados. \n"
+        },
+        {
+            "hoja": "Complementarios",
+            "fila": 4,
+            "homoclave": "DMV/14/2026",
+            "dependencia": "Dirección de Movilidad",
+            "nombre": "Autorizacion de permiso publicitario",
+            "motivo_inclusion": "Orientar sobre autorización de permiso publicitario.",
+            "requisitos_observaciones": "1. Formato De Solicitud \n2. Acreditación De La Personalidad Del Propietario O Representante Legal\n3. Memoria Descriptiva \n4. Licencia De Funcionamiento Vigente"
+        },
+        {
+            "hoja": "Complementarios",
+            "fila": 5,
+            "homoclave": "CJ/01/2026",
+            "dependencia": "Consejería Juridica",
+            "nombre": "Asesorías jurídicas a la Población.",
+            "motivo_inclusion": "Brindar orientación jurídica a la población, conforme al alcance del servicio.",
+            "requisitos_observaciones": "No se requiere ninguno, solamente para fines estadísticos deberá proporcionar su nombre, edad, número telefónico, domicilio y firma"
+        },
+        {
+            "hoja": "Complementarios",
+            "fila": 6,
+            "homoclave": "DMDH/01/2026",
+            "dependencia": "Defensoría de los Derechos Humanos",
+            "nombre": "Asesoría Jurídica en materia de Derechos Humanos.",
+            "motivo_inclusion": "Brindar asesoría jurídica en materia de Derechos Humanos.",
+            "requisitos_observaciones": "La o el ciudadano puede solicitar la asesoría y orientación jurídica de manera presencial, vía telefónica o en línea.\nPresencial: Acude directamente a la oficina de la Defensoría Municipal de Derechos Humanos, solicitando la asesoría, para la cual deberá registrarse proporcionando datos generales.\nLínea: por medio de nuestras páginas oficiales en Facebook Defensoría Municipal de Derechos Humanos y por correo electrónico derechoshumanos@nezahualcoyotl.gob.mx \nVía telefónica; realiza la llamada telefónica al número 5557169070 ext. 2801."
+        },
+        {
+            "hoja": "Complementarios",
+            "fila": 7,
+            "homoclave": "DMDH/02/2026",
+            "dependencia": "Defensoría de los Derechos Humanos",
+            "nombre": "Recepción de quejas por presuntas violaciones a los Derechos Humanos",
+            "motivo_inclusion": "Recibir o canalizar quejas por presuntas violaciones a Derechos Humanos.",
+            "requisitos_observaciones": "La o el ciudadano acude a las oficinas que ocupan la Defensoría Municipal de Derechos Humanos, expone la situación y en caso, de que el abogado o abogada,  a través de la asesoría jurídica brindada detecte que existe una presunta violación de derechos humanos, iniciará una queja, dando trámite para lo cual la o el ciudadano llenará una célula de queja, escribiendo sus datos y narrando los hechos que, dieron pie a la presunta violación de los Derechos Humanos y en su caso se anexará evidencias de los hechos.\nDigital o en línea: Se les enviará el formato digital denominado “FORMATO DE QUEJA” y anexar evidencias en PDF, JPG o WORD.  Y la remitirá por el mismo medio donde la solicito o en su caso de manera presencial."
+        }
+    ]
+}

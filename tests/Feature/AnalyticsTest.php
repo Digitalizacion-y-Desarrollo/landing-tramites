@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\AnalyticsEvent;
 use App\Models\AnalyticsSession;
 use App\Models\User;
+use Database\Seeders\CatalogoTramitesSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
@@ -14,6 +15,8 @@ use Tests\TestCase;
 class AnalyticsTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected $seeder = CatalogoTramitesSeeder::class;
 
     public function test_a_visit_and_tramite_interactions_are_recorded_once_per_event(): void
     {
