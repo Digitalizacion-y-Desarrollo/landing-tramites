@@ -7,9 +7,9 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="description" content="Consulta los trámites y servicios de la Ventanilla de Atención a Connacionales de Nezahualcóyotl. Conoce las dependencias responsables, requisitos y modalidades de atención.">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Vuelves a Neza, estamos contigo | Atención a Connacionales">
+    <meta property="og:title" content="Volver a Neza es volver a casa. | Atención a Connacionales">
     <meta property="og:description" content="Conoce los trámites y servicios disponibles para connacionales en Nezahualcóyotl.">
-    <title>Vuelves a Neza, estamos contigo | Atención a Connacionales</title>
+    <title>Volver a Neza es volver a casa. | Atención a Connacionales</title>
     <link rel="icon" type="image/png" href="{{ asset('assets/connacionales/images/logo-sin-fondo.png') }}">
     <link rel="stylesheet" href="{{ asset('assets/connacionales/css/landing.css') }}">
     <script>window.connacionalesCatalog = {{ Illuminate\Support\Js::from($servicios->all()) }}; window.connacionalesCategories = {{ Illuminate\Support\Js::from($categorias) }};</script>
@@ -57,15 +57,15 @@
             <div class="container hero-grid">
                 <div class="hero-copy">
                     <p class="eyebrow"><span class="eyebrow-line"></span> Ventanilla de Atención a Connacionales</p>
-                    <h1 id="hero-title"><span>Vuelves a</span><strong>Neza</strong><em>estamos contigo <svg class="heart-icon"><use href="#icon-heart"/></svg></em></h1>
+                    <h1 id="hero-title"><span>Volver a </span><strong>Neza </strong><em>es volver a casa.</em></h1>
                     <div class="hero-ribbon">Tu casa. Tu familia. Tu proyecto.</div>
                     <p class="hero-description">Si vives en Estados Unidos u otro país y estás de visita, conoce los trámites y servicios disponibles para recibir orientación y aprovechar tu estancia en Nezahualcóyotl.</p>
                     <a class="button button-primary" href="#tramites">Consultar trámites y servicios <svg><use href="#icon-arrow"/></svg></a>
                     <p class="handwritten hero-handwritten">Nuestra gente, nuestra casa.</p>
                 </div>
                 <div class="hero-visual">
-                    <img src="{{ asset('assets/connacionales/images/hero-familia-2.png') }}" alt="Familia reunida contempla la ciudad al atardecer" width="1400" height="788" fetchpriority="high">
-                    <div class="hero-stamp"><span>Bienvenido<br>a casa</span><svg><use href="#icon-heart"/></svg></div>
+                    <img src="{{ asset('assets/connacionales/images/hero-familia-2.jpg') }}" alt="Vista aérea del Coyote de Neza y la ciudad" width="8053" height="4530" fetchpriority="high">
+                    {{-- <div class="hero-stamp"><span>Bienvenido<br>a casa</span><svg><use href="#icon-heart"/></svg></div> --}}
                     <p class="handwritten visual-caption">Siempre serás parte de Neza.</p>
                 </div>
             </div>

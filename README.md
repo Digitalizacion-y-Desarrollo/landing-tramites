@@ -1,6 +1,6 @@
 # Ventanilla de Atención a Connacionales
 
-Landing institucional **«Vuelves a Neza, estamos contigo»**. Muestra seis trámites y servicios, permite buscarlos y filtrarlos, y presenta sus requisitos y modalidades de atención. La página pública está en la ruta **`/`**; `/connacionales` redirige a ella.
+Landing institucional **«Volver a Neza es volver a casa.»** Muestra seis trámites y servicios, permite buscarlos y filtrarlos, y presenta sus requisitos y modalidades de atención. La página pública está en la ruta **`/`**; `/connacionales` redirige a ella.
 
 El catálogo se lee de un archivo PHP. La landing puede mostrar los trámites sin base de datos ni compilación. El registro de estadísticas y el panel administrativo sí requieren una base de datos y recursos compilados con Vite.
 

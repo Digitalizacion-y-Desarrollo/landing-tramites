@@ -26,7 +26,7 @@
             <div class="cover-rule"></div>
             <p class="kicker">Informe administrativo · Analítica digital</p>
             <h1 id="cover-title">Alcance e interés en<br><span>trámites y servicios</span></h1>
-            <p class="cover-intro">Análisis del uso de la plataforma «Vuelves a Neza, estamos contigo» y de la interacción con el catálogo de atención.</p>
+            <p class="cover-intro">Análisis del uso de la plataforma «Volver a Neza es volver a casa.» y de la interacción con el catálogo de atención.</p>
             <div class="cover-period">
                 <div><span>Periodo analizado</span><strong>{{ $analisis['period_label'] }}</strong></div>
                 <div><span>Zona horaria</span><strong>Ciudad de México</strong></div>
