@@ -33,7 +33,7 @@
             return;
         }
 
-        intervalId = setInterval(() => goTo(activeIndex + 1, false), 2000);
+        intervalId = setInterval(() => goTo(activeIndex + 1, false), 10000);
     };
 
     const pause = (reason) => {
