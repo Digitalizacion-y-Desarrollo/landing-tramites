@@ -1,0 +1,257 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ejemplo de carrusel Peek</title>
+    <style>
+        *{box-sizing:border-box}
+        body{margin:0;padding:48px 18px;background:#f8f6f2;color:#18212b;font:16px/1.5 system-ui,sans-serif}
+        h1{text-align:center;margin:0 0 28px}
+        button{font:inherit;cursor:pointer}
+        :focus-visible{outline:3px solid #b38b32;outline-offset:3px}
+        .info-carousel{max-width:760px;margin:auto}
+        .carousel-slides{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y;cursor:grab}
+        .carousel-slides::-webkit-scrollbar{display:none}
+        .carousel-slides::after{content:"";flex:0 0 calc(18% - 16px)}
+        .carousel-slides.is-dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto;user-select:none}
+        .carousel-slide{flex:0 0 82%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+        .carousel-slide a{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:18px;background:#ded8d1}
+        .carousel-slide img{display:block;width:100%;height:100%;object-fit:cover}
+        .carousel-controls{display:none;align-items:center;justify-content:center;gap:16px;margin-top:24px}
+        .info-carousel.is-ready .carousel-controls{display:flex}
+        .carousel-arrow{min-height:44px;padding:0 14px;border:1px solid #801330;border-radius:24px;background:#fff;color:#801330}
+        .carousel-arrow:hover{background:#801330;color:#fff}
+        .carousel-dots{display:flex;gap:9px;align-items:center}
+        .carousel-dot{width:12px;height:12px;padding:0;border:0;border-radius:50%;background:#cfc9c2}
+        .carousel-dot[aria-current="true"]{background:#801330;box-shadow:0 0 0 3px #f5e5e9}
+        .carousel-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+        @media(max-width:560px){body{padding:28px 12px}.carousel-slides{gap:12px}.carousel-slides::after{flex-basis:calc(18% - 12px)}.carousel-controls{gap:9px}.carousel-arrow{padding:0 9px;font-size:.8rem}}
+        @media(prefers-reduced-motion:reduce){.carousel-slides{scroll-behavior:auto}}
+    </style>
+</head>
+<body>
+    <h1>Carrusel Peek</h1>
+    <section class="info-carousel" data-carousel role="region" aria-roledescription="carrusel" aria-label="Imágenes de ejemplo">
+        <div class="carousel-slides" id="demo-slides" data-carousel-track tabindex="0" aria-label="Desplaza las imágenes">
+            <div class="carousel-slide" data-carousel-slide role="group" aria-roledescription="diapositiva" aria-label="1 de 5"><a href="#" draggable="false"><img data-placeholder="1" alt="Imagen de ejemplo 1" width="800" height="600" draggable="false"></a></div>
+            <div class="carousel-slide" data-carousel-slide role="group" aria-roledescription="diapositiva" aria-label="2 de 5"><a href="#" draggable="false"><img data-placeholder="2" alt="Imagen de ejemplo 2" width="800" height="600" draggable="false"></a></div>
+            <div class="carousel-slide" data-carousel-slide role="group" aria-roledescription="diapositiva" aria-label="3 de 5"><a href="#" draggable="false"><img data-placeholder="3" alt="Imagen de ejemplo 3" width="800" height="600" draggable="false"></a></div>
+            <div class="carousel-slide" data-carousel-slide role="group" aria-roledescription="diapositiva" aria-label="4 de 5"><a href="#" draggable="false"><img data-placeholder="4" alt="Imagen de ejemplo 4" width="800" height="600" draggable="false"></a></div>
+            <div class="carousel-slide" data-carousel-slide role="group" aria-roledescription="diapositiva" aria-label="5 de 5"><a href="#" draggable="false"><img data-placeholder="5" alt="Imagen de ejemplo 5" width="800" height="600" draggable="false"></a></div>
+        </div>
+        <div class="carousel-controls">
+            <button class="carousel-arrow" type="button" data-carousel-prev aria-controls="demo-slides">Anterior</button>
+            <div class="carousel-dots" aria-label="Elegir imagen">
+                <button class="carousel-dot" type="button" data-carousel-dot="0" aria-label="Ver imagen 1" aria-current="true" aria-controls="demo-slides"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot="1" aria-label="Ver imagen 2" aria-controls="demo-slides"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot="2" aria-label="Ver imagen 3" aria-controls="demo-slides"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot="3" aria-label="Ver imagen 4" aria-controls="demo-slides"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot="4" aria-label="Ver imagen 5" aria-controls="demo-slides"></button>
+            </div>
+            <button class="carousel-arrow" type="button" data-carousel-next aria-controls="demo-slides">Siguiente</button>
+        </div>
+        <p class="carousel-status" data-carousel-status role="status" aria-live="polite">Imagen 1 de 5</p>
+    </section>
+    <script>
+        // Los SVG integrados hacen que el ejemplo funcione sin archivos externos.
+        document.querySelectorAll('[data-placeholder]').forEach((image) => {
+            const number = image.dataset.placeholder;
+            const colors = ['#801330', '#07583f', '#344b63', '#82611c', '#6a3b70'];
+            const color = colors[Number(number) - 1];
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="800" height="600" fill="${color}"/><circle cx="650" cy="110" r="175" fill="#ffffff" fill-opacity=".12"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" fill="white" font-family="Arial" font-size="72" font-weight="bold">Imagen ${number}</text></svg>`;
+            image.src = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+            image.closest('a').href = image.src;
+        });
+    </script>
+    <script>
+(() => {
+    'use strict';
+
+    const carousel = document.querySelector('[data-carousel]');
+
+    if (!carousel) {
+        return;
+    }
+
+    const track = carousel.querySelector('[data-carousel-track]');
+    const slides = [...carousel.querySelectorAll('[data-carousel-slide]')];
+    const dots = [...carousel.querySelectorAll('[data-carousel-dot]')];
+    const status = carousel.querySelector('[data-carousel-status]');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const pauseReasons = new Set();
+    let activeIndex = 0;
+    let intervalId;
+    let cooldownId;
+    let pointerStartX;
+    let pointerScrollLeft;
+    let didDrag = false;
+
+    const stopAutoplay = () => {
+        clearInterval(intervalId);
+        intervalId = undefined;
+    };
+
+    // Solo existe un intervalo mientras el carrusel puede avanzar.
+    const startAutoplay = () => {
+        stopAutoplay();
+
+        if (slides.length < 2 || reducedMotion.matches || document.hidden || pauseReasons.size > 0) {
+            return;
+        }
+
+        intervalId = setInterval(() => goTo(activeIndex + 1, false), 2000);
+    };
+
+    const pause = (reason) => {
+        pauseReasons.add(reason);
+        stopAutoplay();
+    };
+
+    const resume = (reason) => {
+        pauseReasons.delete(reason);
+        startAutoplay();
+    };
+
+    const manualCooldown = () => {
+        pause('cooldown');
+        clearTimeout(cooldownId);
+        cooldownId = setTimeout(() => resume('cooldown'), 2500);
+    };
+
+    const setActive = (index, announce) => {
+        if (activeIndex === index && !announce) {
+            return;
+        }
+
+        activeIndex = index;
+        dots.forEach((dot, dotIndex) => {
+            if (dotIndex === index) {
+                dot.setAttribute('aria-current', 'true');
+            } else {
+                dot.removeAttribute('aria-current');
+            }
+        });
+        status.setAttribute('aria-live', announce ? 'polite' : 'off');
+        status.textContent = `Imagen ${index + 1} de ${slides.length}`;
+    };
+
+    function goTo(index, manual = true) {
+        const nextIndex = (index + slides.length) % slides.length;
+
+        if (manual) {
+            manualCooldown();
+        }
+
+        setActive(nextIndex, manual);
+        track.scrollTo({
+            left: slides[nextIndex].offsetLeft - slides[0].offsetLeft,
+            behavior: reducedMotion.matches ? 'auto' : 'smooth',
+        });
+    }
+
+    // El slide visible también cambia al desplazar con el dedo o el mouse.
+    const observer = new IntersectionObserver((entries) => {
+        const visible = entries
+            .filter((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.55)
+            .sort((first, second) => second.intersectionRatio - first.intersectionRatio)[0];
+
+        if (visible) {
+            setActive(slides.indexOf(visible.target), false);
+        }
+    }, { root: track, threshold: [0.55, 0.7, 0.85, 1] });
+
+    slides.forEach((slide) => observer.observe(slide));
+
+    carousel.querySelector('[data-carousel-prev]').addEventListener('click', () => goTo(activeIndex - 1));
+    carousel.querySelector('[data-carousel-next]').addEventListener('click', () => goTo(activeIndex + 1));
+    dots.forEach((dot, index) => dot.addEventListener('click', () => goTo(index)));
+
+    carousel.addEventListener('pointerenter', (event) => {
+        if (event.pointerType === 'mouse') {
+            pause('hover');
+        }
+    });
+    carousel.addEventListener('pointerleave', (event) => {
+        if (event.pointerType === 'mouse') {
+            resume('hover');
+        }
+    });
+    carousel.addEventListener('focusin', () => pause('focus'));
+    carousel.addEventListener('focusout', (event) => {
+        if (!carousel.contains(event.relatedTarget)) {
+            resume('focus');
+        }
+    });
+
+    track.addEventListener('touchstart', () => pause('touch'), { passive: true });
+    track.addEventListener('touchend', () => {
+        resume('touch');
+        manualCooldown();
+    }, { passive: true });
+    track.addEventListener('touchcancel', () => resume('touch'), { passive: true });
+    track.addEventListener('wheel', manualCooldown, { passive: true });
+
+    track.addEventListener('pointerdown', (event) => {
+        if (event.pointerType !== 'mouse' || event.button !== 0) {
+            return;
+        }
+
+        pointerStartX = event.clientX;
+        pointerScrollLeft = track.scrollLeft;
+        didDrag = false;
+        pause('drag');
+    });
+    track.addEventListener('pointermove', (event) => {
+        if (pointerStartX === undefined) {
+            return;
+        }
+
+        const distance = event.clientX - pointerStartX;
+
+        if (Math.abs(distance) > 5) {
+            didDrag = true;
+            track.classList.add('is-dragging');
+            track.scrollLeft = pointerScrollLeft - distance;
+            event.preventDefault();
+        }
+    });
+    const finishDrag = () => {
+        if (pointerStartX === undefined) {
+            return;
+        }
+
+        pointerStartX = undefined;
+        track.classList.remove('is-dragging');
+        resume('drag');
+
+        if (didDrag) {
+            manualCooldown();
+        }
+    };
+    track.addEventListener('pointerup', finishDrag);
+    track.addEventListener('pointercancel', finishDrag);
+    track.addEventListener('pointerleave', finishDrag);
+    track.addEventListener('click', (event) => {
+        if (didDrag) {
+            event.preventDefault();
+            didDrag = false;
+        }
+    }, true);
+
+    track.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+            event.preventDefault();
+            goTo(activeIndex + (event.key === 'ArrowRight' ? 1 : -1));
+        }
+    });
+    document.addEventListener('visibilitychange', startAutoplay);
+    reducedMotion.addEventListener('change', startAutoplay);
+
+    carousel.classList.add('is-ready');
+    startAutoplay();
+})();
+    </script>
+</body>
+</html>
+

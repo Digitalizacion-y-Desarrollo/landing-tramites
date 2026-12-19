@@ -18,6 +18,7 @@
     <script src="{{ asset('assets/connacionales/js/landing.js') }}?v={{ filemtime(public_path('assets/connacionales/js/landing.js')) }}" defer></script>
     <script src="{{ asset('assets/connacionales/js/analytics.js') }}?v={{ filemtime(public_path('assets/connacionales/js/analytics.js')) }}" defer></script>
     <script src="{{ asset('assets/connacionales/js/animations.js') }}" defer></script>
+    <script src="{{ asset('assets/connacionales/js/carousel.js') }}?v={{ filemtime(public_path('assets/connacionales/js/carousel.js')) }}" defer></script>
 </head>
 <body id="inicio">
     <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -72,6 +73,43 @@
                     <img src="{{ asset('assets/connacionales/images/hero-familia-2.jpg') }}" alt="Vista aérea del Coyote de Neza y la ciudad" width="8053" height="4530" fetchpriority="high">
                     {{-- <div class="hero-stamp"><span>Bienvenido<br>a casa</span><svg><use href="#icon-heart"/></svg></div> --}}
                     <p class="handwritten visual-caption">Siempre serás parte de Neza.</p>
+                </div>
+            </div>
+        </section>
+
+        @php($carouselSlides = [
+            ['file' => 'TramitesyServicios.png', 'label' => 'Trámites y servicios', 'width' => 1600, 'height' => 1600, 'url' => "https://www.facebook.com/share/1HaahnarBh/"],
+            ['file' => 'Oficialias1.png', 'label' => 'Horarios de las oficialías del Registro Civil', 'width' => 1600, 'height' => 1600, 'url' => "https://www.facebook.com/share/154tsrL7TQG/"],
+            ['file' => 'Oficialias2.png', 'label' => 'Direcciones y teléfonos de las oficialías 1 a 9', 'width' => 1600, 'height' => 1600, 'url' => "https://www.facebook.com/share/1EMYCkWdCm/"],
+            ['file' => 'Oficialías.png', 'label' => 'Direcciones y teléfonos de las oficialías 10 a 13', 'width' => 1600, 'height' => 1600, 'url' => "https://www.facebook.com/share/1HR56bjark/"],
+            ['file' => 'Horarios-epeciales.png', 'label' => 'Horarios especiales de la oficina de pasaportes', 'width' => 1280, 'height' => 1280, 'url' => "https://www.facebook.com/share/p/1ATFeWEe2v/"],
+        ])
+        <section class="carousel-section" aria-label="Información de interés">
+            <div class="container">
+                <div class="carousel-heading">
+                    <p class="eyebrow">Avisos para ti</p>
+                    <h2>Información de interés</h2>
+                </div>
+                <div class="info-carousel" data-carousel role="region" aria-roledescription="carrusel" aria-label="Avisos y servicios">
+                    <div class="carousel-slides" id="carousel-slides" data-carousel-track tabindex="0" aria-label="Imágenes de avisos y servicios">
+                        @foreach ($carouselSlides as $slide)
+                            <div class="carousel-slide" data-carousel-slide role="group" aria-roledescription="diapositiva" aria-label="{{ $loop->iteration }} de {{ count($carouselSlides) }}: {{ $slide['label'] }}">
+                                <a href="{{ $slide['url'] ?? asset('assets/carrucel/'.$slide['file']) }}" target="_blank" rel="noopener noreferrer" aria-label="Ver {{ $slide['label'] }} en una pestaña nueva" draggable="false">
+                                    <img src="{{ asset('assets/carrucel/'.$slide['file']) }}?v={{ filemtime(public_path('assets/carrucel/'.$slide['file'])) }}" alt="{{ $slide['label'] }}" width="{{ $slide['width'] }}" height="{{ $slide['height'] }}" loading="{{ $loop->first ? 'eager' : 'lazy' }}" draggable="false">
+                                </a>
+                            </div>
+                        @endforeach
+                    </div>
+                    <div class="carousel-controls">
+                        <button class="carousel-arrow" type="button" data-carousel-prev aria-label="Anterior" aria-controls="carousel-slides"><svg aria-hidden="true"><use href="#icon-arrow"/></svg><span>Anterior</span></button>
+                        <div class="carousel-dots" aria-label="Elegir imagen">
+                            @foreach ($carouselSlides as $slide)
+                                <button class="carousel-dot" type="button" data-carousel-dot="{{ $loop->index }}" aria-label="Ver imagen {{ $loop->iteration }}: {{ $slide['label'] }}" aria-controls="carousel-slides" @if ($loop->first) aria-current="true" @endif></button>
+                            @endforeach
+                        </div>
+                        <button class="carousel-arrow" type="button" data-carousel-next aria-label="Siguiente" aria-controls="carousel-slides"><span>Siguiente</span><svg aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+                    </div>
+                    <p class="carousel-status" data-carousel-status role="status" aria-live="polite">Imagen 1 de {{ count($carouselSlides) }}</p>
                 </div>
             </div>
         </section>
