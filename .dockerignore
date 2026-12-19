@@ -1,0 +1,15 @@
+**
+!app/**
+!artisan
+!bootstrap/app.php
+!bootstrap/providers.php
+!composer.json
+!composer.lock
+!config/**
+!public/**
+public/build
+public/hot
+public/storage
+!resources/data/**
+!resources/views/**
+!routes/**

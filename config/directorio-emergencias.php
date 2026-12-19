@@ -108,7 +108,7 @@ return [
         ],
         'Municipal – Nezahualcóyotl' => [
             [
-                'nombre' => 'Comisaría General de Seguridad Ciudadana',
+                'nombre' => 'Policía Municipal de Nezahualcóyotl',
                 'descripcion' => 'Línea municipal de emergencias y reportes de seguridad.',
                 'icono' => 'escudo',
                 'fuente' => $municipio,

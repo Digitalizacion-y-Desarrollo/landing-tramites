@@ -25,9 +25,9 @@ class AnalyticsTest extends TestCase
         $this->event($token, 'page_view', null, $page)->assertStatus(202)->assertJsonPath('recorded', true);
         $this->event($token, 'page_view', null, $page)->assertJsonPath('recorded', false);
         $this->event($token, 'catalog_view');
-        $this->event($token, 'tramite_view', 'archivo-panteon');
-        $this->event($token, 'tramite_copy', 'archivo-panteon');
-        $this->event($token, 'tramite_print', 'archivo-panteon');
+        $this->event($token, 'tramite_view', 'sha-06-2026');
+        $this->event($token, 'tramite_copy', 'sha-06-2026');
+        $this->event($token, 'tramite_print', 'sha-06-2026');
         $this->event($token, 'engagement_time', null, null, 30);
 
         $this->assertSame(6, AnalyticsEvent::count());
@@ -96,12 +96,12 @@ class AnalyticsTest extends TestCase
     public function test_funnel_requires_ordered_stages_and_custom_dates_are_validated(): void
     {
         $token = (string) Str::uuid();
-        $this->event($token, 'tramite_view', 'archivo-panteon');
+        $this->event($token, 'tramite_view', 'sha-06-2026');
         $this->event($token, 'page_view');
-        $this->event($token, 'tramite_copy', 'archivo-panteon');
+        $this->event($token, 'tramite_copy', 'sha-06-2026');
         $this->event($token, 'catalog_view');
-        $this->event($token, 'tramite_view', 'archivo-panteon');
-        $this->event($token, 'tramite_print', 'archivo-panteon');
+        $this->event($token, 'tramite_view', 'sha-06-2026');
+        $this->event($token, 'tramite_print', 'sha-06-2026');
 
         $admin = User::factory()->create(['is_admin' => true]);
         $response = $this->actingAs($admin)->getJson(route('admin.estadisticas.data', ['period' => 'today']));

@@ -1,9 +1,8 @@
 {
-    "familia": {
-        "nombre": "Mi familia y mis proyectos",
-        "descripcion": "Consulta trámites de vivienda, predial, agua y documentos familiares.",
+    "casa": {
+        "nombre": "Mi casa en Neza",
+        "descripcion": "Consulta trámites de predial, catastro, agua potable, drenaje, regularización de predios y uso de suelo.",
         "homoclaves": [
-            "SHA/02/2026",
             "TES/01/2026",
             "TES/02/2026",
             "TES/03/2026",
@@ -24,9 +23,9 @@
             "DDU/21/2026"
         ]
     },
-    "emprendimiento": {
-        "nombre": "Mi proyecto en Neza",
-        "descripcion": "Consulta trámites de identidad, documentación, pasaportes y actividades económicas.",
+    "familia": {
+        "nombre": "Mi familia y mis documentos",
+        "descripcion": "Encuentra constancias, copias de documentos y trámites de pasaporte y cartilla militar.",
         "homoclaves": [
             "SHA/06/2026",
             "SHA/07/2026",
@@ -41,24 +40,17 @@
             "SHA/27/2026",
             "SHA/28/2026",
             "SHA/31/2026",
-            "SHA/33/2026",
+            "SHA/33/2026"
+        ]
+    },
+    "emprendimiento": {
+        "nombre": "Mi proyecto en Neza",
+        "descripcion": "Consulta licencias de funcionamiento y trámites de Protección Civil para tu negocio.",
+        "homoclaves": [
             "DFEYT/31/2026",
             "DFEYT/32/2026",
             "CPC/01/2026",
-            "CPC/05/2026",
-            "DMA/21/2026",
-            "DMV/14/2026"
-        ]
-    },
-    "derechos-humanos": {
-        "homoclaves": [
-            "DMDH/01/2026",
-            "DMDH/02/2026"
-        ]
-    },
-    "juridico": {
-        "homoclaves": [
-            "CJ/01/2026"
+            "CPC/05/2026"
         ]
     }
 }

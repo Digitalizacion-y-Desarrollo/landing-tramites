@@ -32,18 +32,18 @@ class CatalogoTramitesSeeder extends Seeder
         $homoclavesOrdenadas = $categorias->pluck('homoclaves')->flatten();
 
         if ($filas->count() !== 42 || $tramites->count() !== 42
-            || $categorias->count() !== 4 || $categorias->keys()->diff(array_keys($origen['categorias']))->isNotEmpty()
-            || $homoclavesOrdenadas->count() !== 42 || $homoclavesOrdenadas->duplicates()->isNotEmpty()
+            || $categorias->keys()->all() !== ['casa', 'familia', 'emprendimiento'] || $categorias->keys()->diff(array_keys($origen['categorias']))->isNotEmpty()
+            || $homoclavesOrdenadas->count() !== 36 || $homoclavesOrdenadas->duplicates()->isNotEmpty()
             || $homoclavesOrdenadas->diff($tramites->keys())->isNotEmpty()) {
-            throw new RuntimeException('La clasificación debe asignar las 42 homoclaves del Excel a las cuatro categorías.');
+            throw new RuntimeException('La clasificación debe asignar 36 homoclaves únicas a las tres categorías.');
         }
 
-        $insertados = DB::transaction(function () use ($categorias, $origen, $tramites, $historicos): int {
+        $insertados = DB::transaction(function () use ($categorias, $origen, $tramites, $historicos, $homoclavesOrdenadas): int {
             $insertados = 0;
             $ordenCategoria = 0;
             $ordenTramite = 0;
             foreach ($categorias as $clave => $grupo) {
-                $categoria = CategoriaTramite::query()->firstOrCreate(['clave' => $clave], [
+                $categoria = CategoriaTramite::query()->updateOrCreate(['clave' => $clave], [
                     ...$origen['categorias'][$clave],
                     ...Arr::only($grupo, ['nombre', 'descripcion']),
                     'estilo' => $clave,
@@ -54,26 +54,32 @@ class CatalogoTramitesSeeder extends Seeder
                     $datos = $tramites[$homoclave];
                     $historico = $historicos->get($homoclave, []);
                     $contacto = array_filter(Arr::only($historico, ['correo', 'telefono', 'extension']));
-                    $tramite = Tramite::query()->firstOrCreate(['homoclave' => $homoclave], [
+                    $tramite = Tramite::query()->firstOrNew(['homoclave' => $homoclave], [
                         ...$datos,
                         'identificador' => $historico['id'] ?? strtolower(str_replace('/', '-', $homoclave)),
-                        'categoria_tramite_id' => $categoria->id,
                         'datos_contacto' => $contacto ?: null,
                         'activo' => true,
-                        'orden' => ++$ordenTramite,
                     ]);
 
-                    if ($tramite->only(array_keys($datos)) !== $datos) {
-                        throw new RuntimeException("La homoclave {$homoclave} ya existe con datos distintos al Excel.");
+                    if ($clave === 'casa' && str_starts_with($homoclave, 'TES/') && $tramite->categoria_tramite_id !== $categoria->id) {
+                        $tramite->activo = true;
                     }
+
+                    $tramite->categoria_tramite_id = $categoria->id;
+                    $tramite->orden = ++$ordenTramite;
+                    $tramite->save();
 
                     $insertados += (int) $tramite->wasRecentlyCreated;
                 }
             }
 
+            Tramite::query()->disponibles()
+                ->whereIn('homoclave', $tramites->keys()->diff($homoclavesOrdenadas))
+                ->update(['activo' => false]);
+
             return $insertados;
         });
 
-        $this->command?->info("Registros verificados: {$tramites->count()}. Nuevos: {$insertados}.");
+        $this->command?->info("Registros verificados: {$homoclavesOrdenadas->count()}. Nuevos: {$insertados}.");
     }
 }

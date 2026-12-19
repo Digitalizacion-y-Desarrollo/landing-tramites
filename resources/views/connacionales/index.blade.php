@@ -24,6 +24,7 @@
         <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
         <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></symbol>
         <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.5 5.5a5.4 5.4 0 0 0-7.6 0l-.9.9-.9-.9a5.4 5.4 0 0 0-7.6 7.6L12 21l8.5-7.9a5.4 5.4 0 0 0 0-7.6Z"/></symbol>
+        <symbol id="icon-casa" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9"/></symbol>
         <symbol id="icon-familia" viewBox="0 0 24 24"><circle cx="8" cy="7" r="2.3"/><circle cx="17" cy="8" r="1.8"/><path d="M2.8 19v-2.2A5.2 5.2 0 0 1 8 11.6a5.2 5.2 0 0 1 5.2 5.2V19H2.8Zm10-5.3a4.3 4.3 0 0 1 7.7 2.6V19h-4.9"/></symbol>
         <symbol id="icon-comercio" viewBox="0 0 24 24"><path d="M3 10h18l-1.6-6H4.6L3 10Zm2 0v10h14V10M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M9 20v-6h6v6"/></symbol>
         <symbol id="icon-justicia" viewBox="0 0 24 24"><path d="M12 3v17M5 7h14M3 20h18M5 7l-3 6a3 3 0 0 0 6 0L5 7Zm14 0-3 6a3 3 0 0 0 6 0l-3-6Z"/></symbol>
@@ -126,7 +127,30 @@
             </div>
         </section>
 
-        <section class="contact-section" id="contacto" aria-labelledby="contact-title"><div class="container contact-grid"><div><p class="eyebrow">Aquí comienza tu regreso</p><h2 id="contact-title">Estamos<br><em>contigo.</em></h2><p class="handwritten">Bienvenido a casa.</p><p>Neza te recibe siempre.</p></div><div class="contact-card"><h3>Ventanilla de Atención a Connacionales</h3><div class="contact-item"><svg><use href="#icon-pin"/></svg><p><strong>{{ $ventanilla['lugar'] }}</strong><br>{{ $ventanilla['direccion'] }}</p></div><div class="contact-item"><svg><use href="#icon-clock"/></svg><p><strong>Horario de referencia</strong><br>{{ $ventanilla['horario'] }}</p></div>@if ($ventanilla['pendiente_validacion'])<p class="validation-note">Lugar, dirección y horario pendientes de confirmación institucional antes de publicar.</p>@endif</div></div></section>
+        <section class="contact-section" id="contacto" aria-labelledby="contact-title">
+            <div class="container contact-grid">
+                <div>
+                    <p class="eyebrow">Aquí comienza tu regreso</p>
+                    <h2 id="contact-title">Estamos<br><em>contigo.</em></h2>
+                    <p class="handwritten">Bienvenido a casa.</p>
+                    <p>Neza te recibe siempre.</p>
+                </div>
+                <div class="contact-card">
+                    <h3>Ventanilla de Atención a Connacionales</h3>
+                    <div class="contact-item"><svg><use href="#icon-pin"/></svg><p><strong>{{ $ventanilla['lugar'] }}</strong><br>{{ $ventanilla['direccion'] }}</p></div>
+                    <div class="contact-item"><svg><use href="#icon-clock"/></svg><p><strong>Horario de referencia</strong><br>{{ $ventanilla['horario'] }}</p></div>
+                    @if ($ventanilla['pendiente_validacion'])
+                        <p class="validation-note">Lugar, dirección y horario pendientes de confirmación institucional antes de publicar.</p>
+                    @endif
+                </div>
+                <figure class="contact-emergency">
+                    <img src="{{ asset('assets/emergencia/emergencia.jpg') }}" width="1080" height="1080" loading="lazy" decoding="async" alt="Cartel de Seguridad Neza para solicitar ambulancia, bomberos o policía.">
+                    <figcaption>
+                        <a href="tel:+525557434343">Llamar a emergencias <strong>55 5743 4343</strong></a>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
     </main>
 
     <footer class="site-footer"><div class="footer-skyline" aria-hidden="true"></div><div class="container footer-inner"><div class="footer-identity"><span class="footer-logo-wrap"><img src="{{ asset('assets/connacionales/images/logo-sin-fondo.png') }}" alt="Gobierno Municipal de Nezahualcóyotl" width="2046" height="1650" loading="lazy"></span><span>Ciudad de todas y todos</span></div><p>Ventanilla de Atención a Connacionales<br>Juntos construimos un mejor Neza.</p><span>@GobNeza</span></div></footer>
@@ -143,6 +167,7 @@
             </form>
         </div>
         <div class="emergency-panel-content">
+            <img class="emergency-poster" src="{{ asset('assets/emergencia/emergencia.jpg') }}" width="1080" height="1080" loading="lazy" decoding="async" alt="Cartel de Seguridad Neza. Ambulancia, bomberos y policía al 55 5743 4343.">
             <ul class="emergency-list" role="list" aria-label="Número principal de emergencias en México">
                 @include('connacionales.partials.contacto-emergencia', ['contacto' => config('directorio-emergencias.principal'), 'principal' => true])
             </ul>

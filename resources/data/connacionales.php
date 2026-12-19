@@ -2,6 +2,10 @@
 
 return [
     'categorias' => [
+        'casa' => [
+            'imagen' => 'hero-familia-2-mejorada.jpg',
+            'icono' => 'casa',
+        ],
         'familia' => [
             'nombre' => 'Mi familia y mis documentos',
             'descripcion' => 'Encuentra orientación para la búsqueda de documentos relacionados con tus familiares.',

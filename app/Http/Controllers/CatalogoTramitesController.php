@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\CategoriaTramite;
 use App\Models\Tramite;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
 class CatalogoTramitesController extends Controller
@@ -14,7 +15,9 @@ class CatalogoTramitesController extends Controller
      */
     public function __invoke(Request $request): View
     {
-        $categorias = CategoriaTramite::query()->orderBy('orden')->orderBy('id')->get()->keyBy('clave');
+        $categorias = CategoriaTramite::query()
+            ->whereHas('tramites', fn (Builder $query): Builder => $query->disponibles())
+            ->orderBy('orden')->orderBy('id')->get()->keyBy('clave');
         $clavesPorId = $categorias->pluck('clave', 'id');
         $servicios = Tramite::query()->disponibles()->whereIn('categoria_tramite_id', $clavesPorId->keys())->orderBy('orden')->orderBy('id')->get()->map(
             fn (Tramite $tramite): array => [
