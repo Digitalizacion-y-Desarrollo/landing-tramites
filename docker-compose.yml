@@ -4,6 +4,13 @@ services:
     restart: unless-stopped
     env_file:
       - ./.env
+    volumes:
+      - type: bind
+        source: ./.env
+        target: /var/www/html/.env
+        read_only: true
+        bind:
+          create_host_path: false
     ports:
       - "127.0.0.1:${LANDING_HTTP_PORT:-8093}:80"
     environment:
