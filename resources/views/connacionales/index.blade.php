@@ -173,14 +173,6 @@
                     <p class="handwritten">Bienvenido a casa.</p>
                     <p>Neza te recibe siempre.</p>
                 </div>
-                <div class="contact-card">
-                    <h3>Ventanilla de Atención a Connacionales</h3>
-                    <div class="contact-item"><svg><use href="#icon-pin"/></svg><p><strong>{{ $ventanilla['lugar'] }}</strong><br>{{ $ventanilla['direccion'] }}</p></div>
-                    <div class="contact-item"><svg><use href="#icon-clock"/></svg><p><strong>Horario de referencia</strong><br>{{ $ventanilla['horario'] }}</p></div>
-                    @if ($ventanilla['pendiente_validacion'])
-                        <p class="validation-note">Lugar, dirección y horario pendientes de confirmación institucional antes de publicar.</p>
-                    @endif
-                </div>
                 <figure class="contact-emergency">
                     <img src="{{ asset('assets/emergencia/emergencia.jpg') }}" width="1080" height="1080" loading="lazy" decoding="async" alt="Cartel de Seguridad Neza para solicitar ambulancia, bomberos o policía.">
                     <figcaption>
