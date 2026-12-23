@@ -35,6 +35,51 @@ class CatalogoTramitesTest extends TestCase
         $this->assertSame(2, substr_count($response->getContent(), 'href="tel:+525557434343"'));
     }
 
+    public function test_el_directorio_agrupa_las_sedes_y_sus_horarios_por_dependencia(): void
+    {
+        $this->seed(CatalogoTramitesSeeder::class);
+
+        $response = $this->get(route('connacionales.index'))->assertOk();
+
+        $response->assertSeeInOrder([
+            'data-office-directory="Tesorería"',
+            'Jefatura de Ingresos Diversos (Palacio Municipal)',
+            'Col. Aurora, C.P. 57000',
+            'Lunes a viernes',
+            '09:00 a 16:00 hrs.',
+            'href="tel:+525557169070"',
+            'ext. 1508',
+            'data-reference-code="TES/01/2026"',
+            '$293.00 por cada certificado',
+            'href="https://www.neza.gob.mx/tramyserv.php"',
+            'data-office-directory="Dirección de Desarrollo Urbano"',
+            'Unidad Administrativa Nezahualcóyotl (Zona Norte)',
+            'data-office-directory="ODAPAS"',
+            '09:00 a 15:00 hrs.',
+            'Ver las 12 receptorías',
+            'Receptoría Bosques de Aragón',
+            '09:00 a 16:00 hrs.',
+            'Receptoría La Rielera',
+            'data-office-directory="Protección Civil"',
+            'href="tel:+525522283029"',
+            'data-office-directory="Secretaría del Ayuntamiento"',
+            '09:00 a 18:00 hrs.',
+            'data-office-directory="Fomento Económico y Turismo"',
+            'data-office-codes="DFEYT/31/2026 DFEYT/32/2026"',
+            'Subdirección de Apertura Rápida de Empresas (SARE)',
+            'Calle Faisán No. 110',
+            '09:00 a 18:00 hrs.',
+            'ext. 2701',
+            'mailto:feconomico@nezahualcoyotl.gob.mx',
+            'Módulo de Ventanilla Única',
+            'Av. Chimalhuacán S/N',
+            '09:00 a 14:00 hrs.',
+            'ext. 2704',
+            'mailto:sare_nezahualcoyotl_2022@outlook.com',
+        ], false);
+        $this->assertSame(6, substr_count($response->getContent(), 'data-office-directory='));
+    }
+
     public function test_importar_dos_veces_conserva_las_36_filas_sin_duplicados(): void
     {
         $this->seed(CatalogoTramitesSeeder::class);

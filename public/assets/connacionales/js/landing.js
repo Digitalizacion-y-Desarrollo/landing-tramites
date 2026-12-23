@@ -14,6 +14,8 @@
     const emptyState = document.querySelector('#empty-state');
     const dialog = document.querySelector('#service-dialog');
     const dialogContent = document.querySelector('#dialog-content');
+    const directories = new Map([...document.querySelectorAll('template[data-office-directory]')]
+        .map(template => [template.dataset.officeDirectory, template]));
     const requirementsJump = document.querySelector('#dialog-requirements-jump');
     const toast = document.querySelector('#action-toast');
     const menuToggle = document.querySelector('.menu-toggle');
@@ -195,6 +197,15 @@
             purpose.append(element('h3', '', 'Motivo de inclusión'), element('p', 'source-text', service.motivo_inclusion));
             dialogContent.append(purpose);
         }
+        const directory = directories.get(service.dependencia);
+        const codes = directory?.dataset.officeCodes?.split(' ');
+        if (directory && (!codes || codes.includes(service.homoclave))) {
+            const offices = directory.content.cloneNode(true);
+            const reference = offices.querySelector('[data-reference-code]');
+            if (reference && reference.dataset.referenceCode !== service.homoclave) reference.remove();
+            dialogContent.append(offices);
+        }
+
         const requirements = service.requisitos_observaciones;
         addRequirements(requirements);
         requirementsJump.hidden = !requirements || requirements.length < 700;
@@ -236,6 +247,14 @@
             `Categoría: ${categories[service.categoria] || ''}`,
         ];
         if (service.motivo_inclusion !== null) lines.push('', 'Motivo de inclusión', service.motivo_inclusion);
+        const directory = dialogContent.querySelector('.detail-offices');
+        if (directory) {
+            lines.push('');
+            for (const item of directory.querySelectorAll('h3, h4, p')) {
+                const link = item.querySelector('a[href^="https:"]');
+                lines.push(item.textContent.trim() + (link ? ': ' + link.href : ''));
+            }
+        }
         if (service.requisitos_observaciones !== null) lines.push('', 'Requisitos y observaciones', service.requisitos_observaciones);
         const contact = service.contacto;
         if (contact?.correo) lines.push('', `Correo: ${contact.correo}`);
@@ -288,14 +307,15 @@
     });
     document.querySelector('#print-service').addEventListener('click', () => {
         if (!selectedService) return;
-        const sheet = document.querySelector('#print-sheet');
-        sheet.replaceChildren();
-        sheet.append(
-            element('p', 'print-brand', 'Ventanilla de Atención a Connacionales · Nezahualcóyotl'),
+        const sheet = document.querySelector('#print-content');
+        const date = new Date().toLocaleDateString('es-MX', { timeZone: 'America/Mexico_City' });
+        document.querySelector('#print-date').textContent = `Impresión: ${date}`;
+        sheet.replaceChildren(
             element('h1', '', selectedService.nombre),
-            element('p', '', `${selectedService.homoclave} · ${selectedService.dependencia}`),
+            element('p', 'print-meta', `Homoclave: ${selectedService.homoclave} · ${selectedService.dependencia}`),
             dialogContent.cloneNode(true),
         );
+        sheet.querySelectorAll('.detail-offices details').forEach(details => details.open = true);
         window.connacionalesAnalytics?.track('tramite_print', selectedService.id);
         window.print();
     });

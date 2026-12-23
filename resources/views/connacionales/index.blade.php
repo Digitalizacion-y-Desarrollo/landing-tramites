@@ -224,6 +224,44 @@
         </div>
     </dialog>
 
+    @foreach (config('connacionales.directorio') as $dependencia => $area)
+        @continue(! $dependencias->contains($dependencia))
+        <template data-office-directory="{{ $dependencia }}" @isset($area['homoclaves']) data-office-codes="{{ implode(' ', $area['homoclaves']) }}" @endisset>
+            <section class="detail-section detail-offices">
+                <h3>Horarios y lugares de atención</h3>
+                @isset($area['sedes'])
+                    <p>{{ $area['aviso'] }}</p>
+                    @foreach ($area['sedes'] as $sede)
+                        @include('connacionales.partials.sede', ['sede' => $sede])
+                    @endforeach
+                @else
+                    <p>Directorio de {{ $dependencia }}. Confirma que la sede atienda tu trámite antes de acudir.</p>
+                    @include('connacionales.partials.sede', ['sede' => $area['principal']])
+                    @if ($area['otras'])
+                        <details>
+                            <summary>{{ count($area['otras']) === 1 ? 'Ver sede alterna' : 'Ver las '.count($area['otras']).' receptorías' }}</summary>
+                            @foreach ($area['otras'] as $sede)
+                                @include('connacionales.partials.sede', ['sede' => $sede])
+                            @endforeach
+                        </details>
+                    @endif
+                    <details data-reference-code="{{ $area['homoclave_catalogo'] }}">
+                        <summary>Modalidad e indicaciones del trámite</summary>
+                        <p><strong>{{ $area['referencia'] }}</strong> · {{ $area['modalidad'] }}</p>
+                        <p>{{ $area['notas'] }}</p>
+                        @isset($area['pago'])
+                            <p><a href="{{ $area['pago'] }}" target="_blank" rel="noopener">Pago de agua en línea</a></p>
+                        @endisset
+                        @isset($area['formatos'])
+                            <p><a href="{{ $area['formatos'] }}" target="_blank" rel="noopener">Consultar formatos</a></p>
+                        @endisset
+                        <p>Actualización de la ficha: {{ $area['actualizacion'] }}</p>
+                    </details>
+                @endisset
+            </section>
+        </template>
+    @endforeach
+
     <dialog class="service-dialog" id="service-dialog" aria-labelledby="dialog-title">
         <div class="dialog-shell">
             <div class="dialog-header">
@@ -244,6 +282,19 @@
         </div>
     </dialog>
     <div class="toast" id="action-toast" role="status" aria-live="polite"></div>
-    <div class="print-sheet" id="print-sheet" aria-hidden="true"></div>
+    <div class="print-sheet" id="print-sheet" aria-hidden="true">
+        <header class="print-brand">
+            <img src="{{ asset('assets/connacionales/images/logo-sin-fondo.png') }}" alt="Gobierno Municipal de Nezahualcóyotl" width="2046" height="1650">
+            <div>
+                <strong>Gobierno Municipal de Nezahualcóyotl</strong>
+                Ventanilla de Atención a Connacionales
+            </div>
+            <div class="print-reference">
+                <strong>Ficha informativa</strong>
+                <span id="print-date"></span>
+            </div>
+        </header>
+        <div id="print-content"></div>
+    </div>
 </body>
 </html>
